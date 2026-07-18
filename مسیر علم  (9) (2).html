@@ -1,0 +1,1689 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسیر علم چگنی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --int-color:#7c5cff;
+    --math-color:#12b3a8;
+    --science-color:#f59e0b;
+    --fa-color:#ff6b6b;
+    --religion-color:#8b5cf6;
+    --gold:#ffc94d;
+    --card:#fffdf7;
+    --ink:#1f2937;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Vazirmatn',sans-serif;
+    min-height:100vh;
+    background:linear-gradient(160deg,#2b6777,#52ab98 55%,#a8d8c9);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow-x:hidden;
+    position:relative;
+    transition:background 1s ease;
+  }
+  .cloud{position:fixed;opacity:.22;filter:blur(1px);pointer-events:none;font-size:70px;transition:all .6s ease;}
+  .c1{top:6%;right:8%;animation:float 14s ease-in-out infinite;}
+  .c2{bottom:10%;left:6%;font-size:54px;animation:float 18s ease-in-out infinite reverse;}
+  .c3{top:42%;left:3%;font-size:44px;animation:float 10s ease-in-out infinite;}
+  .c4{top:15%;left:12%;font-size:38px;animation:float 12s ease-in-out infinite reverse;}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+
+  .stage{width:min(760px,94vw);margin:24px auto;position:relative;z-index:2;}
+
+  .panel{
+    background:var(--card);
+    border-radius:28px;
+    padding:32px 28px;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+    position:relative;
+    overflow:hidden;
+  }
+  .panel::before{
+    content:"";
+    position:absolute; inset:0 0 auto 0; height:10px;
+    background:linear-gradient(90deg,var(--int-color),var(--math-color),var(--science-color),var(--fa-color),var(--religion-color));
+  }
+
+  h1{font-size:clamp(24px,5vw,34px);margin:6px 0 4px;text-align:center;font-weight:900;color:#123b46;}
+  h2.section-title{font-size:18px;text-align:center;margin:22px 0 12px;color:#123b46;}
+  .subtitle{text-align:center;color:#4b5563;margin-bottom:10px;font-size:15px;}
+  .designer{
+    text-align:center;font-size:14px;
+    background:linear-gradient(90deg,#fff3d6,#ffe6b8);
+    color:#7a4b00;border:1px solid #f0cf8e;border-radius:14px;
+    padding:10px 14px;margin:18px 0;font-weight:500;
+  }
+  .designer b{font-weight:700;}
+
+  .legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0;}
+  .legend span{display:flex;align-items:center;gap:6px;font-size:12.5px;background:#f2f2f2;padding:6px 11px;border-radius:999px;}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  .dot.int{background:var(--int-color);}
+  .dot.math{background:var(--math-color);}
+  .dot.science{background:var(--science-color);}
+  .dot.fa{background:var(--fa-color);}
+  .dot.religion{background:var(--religion-color);}
+
+  .btn{
+    display:block;width:100%;border:none;cursor:pointer;font-family:inherit;
+    font-weight:700;font-size:18px;padding:16px;border-radius:16px;color:#fff;
+    background:linear-gradient(135deg,#ff8a5b,#ff6b6b);
+    box-shadow:0 10px 20px rgba(255,107,107,.35);
+    transition:transform .15s ease;margin-top:8px;
+  }
+  .btn:hover{transform:translateY(-2px) scale(1.01);}
+  .btn:active{transform:translateY(0) scale(.98);}
+  .btn.secondary{background:linear-gradient(135deg,#4ecdc4,#2b9d94);box-shadow:0 10px 20px rgba(46,157,148,.35);}
+  .btn.ghost{background:#fff;color:#374151;border:2px solid #e5e7eb;box-shadow:none;font-size:15px;padding:12px;}
+  .btn.small{font-size:14px;padding:11px;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+  .nav-row{display:flex;gap:10px;margin-top:8px;}
+  .nav-row .btn{margin-top:0;}
+
+  input[type="text"]{
+    width:100%;font-family:inherit;font-size:16px;padding:14px 16px;
+    border-radius:14px;border:2px solid #e5e7eb;margin-bottom:6px;outline:none;
+    text-align:center;
+  }
+  input[type="text"]:focus{border-color:#7c5cff;}
+  input[type="text"]:disabled{background:#f3f4f6;color:#374151;}
+
+  textarea{
+    width:100%;font-family:inherit;font-size:15px;padding:12px 14px;
+    border-radius:14px;border:2px solid #e5e7eb;outline:none;resize:vertical;
+    min-height:80px;margin-top:8px;
+  }
+  textarea:focus{border-color:#7c5cff;}
+
+  .gender-group{display:flex;gap:16px;justify-content:center;margin:12px 0 6px;}
+  .gender-btn{
+    padding:10px 28px;border-radius:999px;border:3px solid #e5e7eb;
+    font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;
+    background:#fff;transition:all .2s ease;min-width:100px;
+  }
+  .gender-btn:hover{border-color:#a78bfa;transform:translateY(-2px);}
+  .gender-btn.selected{border-color:var(--int-color);background:#f1edff;}
+  .gender-btn .emoji{font-size:22px;display:block;margin-bottom:2px;}
+
+  .grade-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0 8px;}
+  .grade-card{
+    background:#f8fafc;border:2px solid #e5e7eb;border-radius:16px;
+    padding:14px 6px;text-align:center;cursor:pointer;transition:all .15s ease;
+    font-weight:700;font-size:14px;
+  }
+  .grade-card .emoji{font-size:26px;display:block;margin-bottom:4px;}
+  .grade-card:hover{border-color:#a78bfa;transform:translateY(-2px);}
+  .grade-card.selected{border-color:var(--int-color);background:#f1edff;}
+
+  .music-box{
+    background:#f8fafc;border:2px dashed #cbd5e1;border-radius:16px;
+    padding:14px;margin:14px 0;text-align:center;font-size:14px;color:#4b5563;
+  }
+  .music-box label.file-btn{
+    display:inline-block;margin-top:8px;background:#ec4899;color:#fff;
+    padding:9px 18px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px;
+  }
+  #musicFileInput{display:none;}
+  .music-status{margin-top:8px;font-size:13px;color:#7a4b00;}
+
+  .music-preset{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0;
+  }
+  .music-preset .preset-btn{
+    padding:8px 16px;border-radius:999px;border:2px solid #e5e7eb;
+    background:#fff;cursor:pointer;font-family:inherit;font-size:13px;
+    transition:all .2s ease;font-weight:600;
+  }
+  .music-preset .preset-btn:hover{border-color:#7c5cff;background:#f1edff;transform:scale(1.05);}
+  .music-preset .preset-btn.active{
+    border-color:#ec4899;background:#fce7f3;box-shadow:0 0 0 3px rgba(236,72,153,0.3);
+  }
+  .music-preset .preset-btn.playing{
+    border-color:#22c55e;background:#dcfce7;
+  }
+
+  .music-widget{
+    position:fixed;bottom:16px;left:16px;z-index:80;
+    background:#fff;border-radius:999px;box-shadow:0 10px 25px rgba(0,0,0,.25);
+    padding:8px 14px;display:flex;align-items:center;gap:8px;font-size:13px;
+    max-width:220px;
+  }
+  .music-widget button{
+    border:none;background:var(--int-color);color:#fff;width:32px;height:32px;
+    border-radius:50%;cursor:pointer;font-size:15px;flex-shrink:0;
+  }
+  .music-widget .track-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100px;color:#4b5563;}
+
+  .theme-box{
+    background:#f8fafc;border:2px dashed #cbd5e1;border-radius:16px;
+    padding:14px;margin:14px 0;text-align:center;font-size:14px;color:#4b5563;
+  }
+  .swatch-row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+  .swatch{
+    width:32px;height:32px;border-radius:50%;cursor:pointer;
+    border:3px solid #fff;box-shadow:0 0 0 2px #e5e7eb;transition:transform .15s ease;
+  }
+  .swatch:hover{transform:scale(1.15);}
+  .swatch.auto{display:flex;align-items:center;justify-content:center;background:#fff;font-size:14px;}
+
+  .theme-widget{
+    position:fixed;bottom:16px;right:16px;z-index:80;
+    background:#fff;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.25);
+    padding:8px 10px;display:flex;align-items:center;gap:6px;
+  }
+  .theme-widget .swatch{width:22px;height:22px;}
+
+  .train-wrap{
+    display:flex;gap:6px;margin:10px 0 22px;padding:10px 6px;
+    overflow-x:auto;justify-content:center;flex-wrap:wrap;
+    background:linear-gradient(180deg,#f0f7ff,#dbeafe);
+    border-radius:16px;border:2px solid #bfdbfe;
+    position:relative;min-height:70px;
+  }
+  .train-carriage{
+    width:30px;height:30px;border-radius:6px 6px 12px 12px;
+    background:#e5e7eb;display:flex;align-items:center;justify-content:center;
+    font-size:10px;font-weight:900;color:#374151;
+    transition:all .4s ease;position:relative;
+    border:2px solid #cbd5e1;flex-shrink:0;cursor:pointer;
+  }
+  .train-carriage.done{border-color:#22c55e;transform:scale(1.02);}
+  .train-carriage.done.int{background:var(--int-color);color:#fff;border-color:var(--int-color);}
+  .train-carriage.done.math{background:var(--math-color);color:#fff;border-color:var(--math-color);}
+  .train-carriage.done.science{background:var(--science-color);color:#fff;border-color:var(--science-color);}
+  .train-carriage.done.fa{background:var(--fa-color);color:#fff;border-color:var(--fa-color);}
+  .train-carriage.done.religion{background:var(--religion-color);color:#fff;border-color:var(--religion-color);}
+  .train-carriage.current{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,201,77,.4);transform:scale(1.15);z-index:2;}
+
+  .top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:14px;color:#4b5563;}
+  .badge{padding:5px 14px;border-radius:999px;color:#fff;font-weight:700;font-size:13px;}
+  .badge.int{background:var(--int-color);}
+  .badge.math{background:var(--math-color);}
+  .badge.science{background:var(--science-color);}
+  .badge.fa{background:var(--fa-color);}
+  .badge.religion{background:var(--religion-color);}
+  .qtype-tag{font-size:11px;background:#eef2ff;color:#4338ca;padding:3px 9px;border-radius:999px;margin-inline-start:6px;}
+
+  .qcard{
+    background:#f8fafc;border-radius:18px;padding:26px 18px;margin:10px 0 14px;
+    font-size:19px;font-weight:700;text-align:center;line-height:1.8;
+    min-height:70px;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;position:relative;overflow:visible;
+    border:2px solid #eef2f6;transition:border-radius .3s ease, background .3s ease;
+  }
+  .qcard .emoji-big{font-size:40px;margin-bottom:6px;display:inline-block;}
+  .vehicle-badge{
+    position:absolute;top:-16px;inset-inline-start:14px;font-size:26px;
+    background:#fff;border-radius:999px;padding:4px 8px;box-shadow:0 6px 14px rgba(0,0,0,.15);
+    border:2px solid #eef2f6;
+  }
+  .vehicle-tag{
+    position:absolute;bottom:-12px;inset-inline-end:14px;font-size:11px;font-weight:700;
+    background:#fff;border-radius:999px;padding:3px 10px;color:#6b7280;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+  }
+  .qshape-0{border-radius:16px 44px 16px 44px; background:linear-gradient(135deg,#eef2ff,#f8fafc);}
+  .qshape-1{border-radius:50px 50px 16px 16px; background:linear-gradient(135deg,#ecfeff,#f8fafc);}
+  .qshape-2{border-radius:50%/28%; background:linear-gradient(135deg,#fef9c3,#f8fafc);}
+  .qshape-3{border-radius:14px 14px 60px 60px; background:linear-gradient(135deg,#fee2e2,#f8fafc);}
+  .qshape-4{border-radius:60px 16px 60px 16px; background:linear-gradient(135deg,#dcfce7,#f8fafc);}
+  .qshape-5{border-radius:30px; background:linear-gradient(135deg,#f3e8ff,#f8fafc); clip-path:polygon(4% 0,96% 0,100% 15%,100% 100%,0 100%,0 15%);}
+  .qshape-6{border-radius:24px 24px 24px 24px/50px 50px 24px 24px; background:linear-gradient(135deg,#ffe4e6,#f8fafc);}
+  .qshape-7{border-radius:70px 20px; background:linear-gradient(135deg,#e0f2fe,#f8fafc);}
+
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .opt{
+    background:#fff;border:2px solid #e5e7eb;border-radius:14px;padding:14px 10px;
+    font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;
+    transition:all .15s ease;color:var(--ink);
+  }
+  .opt:hover{border-color:#c7d2fe;transform:translateY(-2px);}
+  .opt.correct{background:#dcfce7;border-color:#22c55e;animation:pop .4s ease;}
+  .opt.wrong{background:#fee2e2;border-color:#ef4444;animation:shake .4s ease;}
+  .opt.disabled{pointer-events:none;opacity:.9;}
+  .opt.ltr-math{direction:ltr;unicode-bidi:embed;text-align:center;}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  .feedback{text-align:center;font-weight:700;margin-top:14px;min-height:26px;font-size:16px;}
+  .feedback.good{color:#16a34a;}
+  .feedback.bad{color:#dc2626;}
+
+  .explain-box{
+    background:#eef2ff;border-radius:14px;padding:12px 16px;margin-top:8px;
+    font-size:14px;color:#3730a3;line-height:1.8;
+  }
+  .explain-box b{display:block;margin-bottom:2px;}
+
+  .hidden{display:none !important;}
+
+  .prize-cross{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    pointer-events:none;z-index:100;
+    display:flex;align-items:center;justify-content:center;
+    animation: prizeCrossIn 1.2s ease-out forwards;
+  }
+  .prize-cross .prize-content{
+    font-size:clamp(80px,20vw,180px);
+    background:radial-gradient(circle, rgba(255,215,0,0.3), rgba(255,215,0,0.1));
+    border-radius:50%;
+    padding:20px 40px;
+    box-shadow:0 0 100px rgba(255,215,0,0.5);
+    animation: prizePulse 0.8s ease-in-out 3;
+    backdrop-filter:blur(4px);
+  }
+  .prize-cross .prize-label{
+    display:block;font-size:clamp(18px,4vw,36px);
+    color:#7a4b00;background:rgba(255,255,255,0.9);
+    border-radius:999px;padding:8px 24px;margin-top:10px;
+    font-weight:900;
+  }
+  @keyframes prizeCrossIn{
+    0%{transform:scale(0.2) rotate(-20deg); opacity:0;}
+    60%{transform:scale(1.2) rotate(5deg); opacity:1;}
+    100%{transform:scale(1) rotate(0deg); opacity:1;}
+  }
+  @keyframes prizePulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+  }
+  .prize-cross.fade-out{
+    animation: prizeFadeOut 0.6s ease-in forwards;
+  }
+  @keyframes prizeFadeOut{
+    0%{opacity:1;transform:scale(1);}
+    100%{opacity:0;transform:scale(0.5) translateY(-100px);}
+  }
+
+  .burst{position:fixed;pointer-events:none;font-size:26px;animation:burstUp 900ms ease-out forwards;z-index:50;}
+  @keyframes burstUp{
+    0%{transform:translate(0,0) scale(.4) rotate(0deg); opacity:1;}
+    100%{transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(var(--rot)); opacity:0;}
+  }
+  .confetti{position:fixed;top:-20px;width:10px;height:16px;opacity:.95;z-index:60;pointer-events:none;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg); opacity:.2;}}
+
+  .prize-toast{
+    position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);
+    background:linear-gradient(135deg,#fff7d6,#ffe9a8);
+    border:2px solid #f0cf8e;border-radius:999px;padding:12px 22px;
+    font-weight:700;font-size:15px;color:#7a4b00;box-shadow:0 12px 30px rgba(0,0,0,.25);
+    z-index:90;opacity:0;transition:all .35s ease;
+  }
+  .prize-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .score-hero{text-align:center;font-size:60px;margin:6px 0;}
+  .score-text{text-align:center;font-size:22px;font-weight:900;margin-bottom:6px;}
+  .score-sub{text-align:center;color:#4b5563;margin-bottom:18px;font-size:15px;}
+  .breakdown{display:flex;justify-content:center;gap:10px;margin:14px 0 22px;flex-wrap:wrap;}
+  .breakdown div{background:#f8fafc;border-radius:14px;padding:10px 12px;text-align:center;font-size:12.5px;min-width:74px;}
+  .breakdown b{display:block;font-size:18px;margin-bottom:2px;}
+
+  .analysis-box{
+    background:#f0fdf9;border:1px solid #b8ede0;border-radius:16px;
+    padding:16px 18px;margin:16px 0;font-size:14px;line-height:2;color:#065f52;
+  }
+  .analysis-box h3{margin:0 0 8px;font-size:15px;color:#065f52;}
+  .analysis-box ul{margin:0;padding-inline-start:20px;}
+  .analysis-box li{margin-bottom:4px;}
+
+  .tips-box{
+    background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;
+    padding:16px 18px;margin:16px 0;font-size:14px;line-height:2;color:#9a3412;
+  }
+  .tips-box h3{margin:0 0 8px;font-size:15px;color:#9a3412;}
+  .tips-box ul{margin:0;padding-inline-start:20px;}
+  .tips-box li{margin-bottom:4px;}
+
+  .review-box{margin:16px 0;}
+  .review-box h3{font-size:15px;color:#7f1d1d;margin:0 0 10px;}
+  .review-card{
+    background:#fef2f2;border:1px solid #fecaca;border-radius:14px;
+    padding:14px 16px;margin-bottom:10px;font-size:14px;line-height:1.9;color:#450a0a;
+  }
+  .review-card .rq{font-weight:700;margin-bottom:6px;color:#1f2937;}
+  .review-card .ra{margin-bottom:2px;}
+  .review-card .ra.wrong-line{color:#b91c1c;}
+  .review-card .ra.correct-line{color:#15803d;}
+  .review-card .rexp{margin-top:6px;background:#fff;border-radius:10px;padding:8px 10px;color:#374151;font-size:13px;}
+
+  .trophy-banner{
+    text-align:center;background:linear-gradient(135deg,#ffe9a8,#ffc94d);
+    border-radius:18px;padding:20px;margin-bottom:16px;border:2px dashed #d99b00;
+  }
+  .trophy-banner h2{margin:6px 0;color:#7a4b00;}
+  .trophy-banner p{margin:0;color:#8a5b00;font-size:14px;}
+
+  footer.credit{text-align:center;font-size:12px;color:#eef7f5;margin-top:14px;opacity:.85;}
+
+  .hero-illustration{
+    width:190px;height:190px;border-radius:50%;margin:4px auto 16px;position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-illustration.male{background:radial-gradient(circle at 50% 40%,#dbeafe,#93c5fd 70%,#60a5fa);box-shadow:0 14px 30px rgba(59,130,246,.35);}
+  .hero-illustration.female{background:radial-gradient(circle at 50% 40%,#fce7f3,#f9a8d4 70%,#ec4899);box-shadow:0 14px 30px rgba(236,72,153,.35);}
+  .hero-center{font-size:78px;line-height:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15));}
+  .hero-deco{position:absolute;font-size:26px;animation:heroFloat 3s ease-in-out infinite;}
+  .hero-deco-0{top:2%;right:8%;animation-delay:0s;}
+  .hero-deco-1{bottom:6%;left:2%;animation-delay:.4s;}
+  .hero-deco-2{top:12%;left:0%;animation-delay:.8s;}
+  .hero-deco-3{bottom:0%;right:2%;animation-delay:1.2s;}
+  @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .action-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;}
+  .action-row .btn{flex:1;min-width:150px;margin-top:0;}
+
+  .designer-contact{
+    background:#f0fdf9;border:1px solid #b8ede0;border-radius:14px;padding:12px 14px;
+    margin:14px 0;font-size:13px;color:#065f52;text-align:center;line-height:2;
+  }
+  .designer-contact b{color:#123b46;}
+  .send-status{font-size:12.5px;color:#7a4b00;margin-top:6px;min-height:16px;}
+
+  .voice-btn{
+    background:#fff;border:2px solid #e5e7eb;border-radius:50%;
+    width:36px;height:36px;font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s ease;
+  }
+  .voice-btn:hover{border-color:#7c5cff;background:#f1edff;}
+  .voice-btn.muted{opacity:0.5;}
+
+  .feedback-box{
+    background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;
+    padding:14px 16px;margin:12px 0;
+  }
+  .feedback-box label{font-weight:700;font-size:14px;color:#92400e;}
+  .feedback-box textarea{background:#fffbeb;border-color:#fcd34d;}
+
+  #printArea{
+    display:none;
+    direction:rtl;
+  }
+  @media print{
+    body *{visibility:hidden;}
+    #printArea, #printArea *{visibility:visible;}
+    #printArea{
+      display:block !important;position:absolute;top:0;left:0;width:100%;
+      font-family:'Vazirmatn',sans-serif;direction:rtl;color:#111;padding:20px;
+    }
+    .print-q{margin-bottom:14px;page-break-inside:avoid;border-bottom:1px solid #ddd;padding-bottom:10px;}
+    .print-q .pq-title{font-weight:900;font-size:16px;margin-bottom:4px;}
+    .print-q .pq-line{font-size:14px;margin-bottom:3px;}
+    .print-ok{color:#15803d;font-weight:700;}
+    .print-bad{color:#b91c1c;font-weight:700;}
+    .print-exp{font-size:13px;color:#4338ca;background:#eef2ff;padding:4px 10px;border-radius:8px;margin-top:4px;}
+    .print-header{text-align:center;margin-bottom:16px;}
+    .print-header h1{color:#1f2937;font-size:28px;margin:0;}
+    .print-header p{color:#4b5563;font-size:14px;}
+    .print-summary{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px;margin:12px 0;}
+    .print-page-break{page-break-after:always;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">☁️</div>
+<div class="cloud c3">✨</div>
+<div class="cloud c4">🌟</div>
+
+<audio id="bgMusic" loop></audio>
+
+<div class="stage">
+
+  <!-- START SCREEN -->
+  <div class="panel" id="startScreen">
+    <h1>🚀 مسیر علم چگنی</h1>
+    <p class="subtitle">سفری هیجان‌انگیز در سرزمین هوش، ریاضی، علوم، فارسی و قرآن / هدیه‌های آسمانی -- ویژه‌ی دانش‌آموزان دوره‌ی ابتدایی</p>
+
+    <div class="legend">
+      <span><i class="dot int"></i> هوش</span>
+      <span><i class="dot math"></i> ریاضی</span>
+      <span><i class="dot science"></i> علوم</span>
+      <span><i class="dot fa"></i> فارسی</span>
+      <span><i class="dot religion"></i> قرآن / هدیه‌های آسمانی</span>
+    </div>
+
+    <label style="display:block;font-size:15px;font-weight:700;margin:16px 0 8px;color:#123b46;">اسم خودت رو بنویس:</label>
+    <input type="text" id="playerNameInput" placeholder="مثلاً: علی" maxlength="20">
+    <div id="nameWarning" class="hidden" style="color:#dc2626;text-align:center;font-size:13px;margin-bottom:8px;">لطفاً اسمت را وارد کن!</div>
+
+    <label style="display:block;font-size:15px;font-weight:700;margin:14px 0 6px;color:#123b46;">جنسیت خود را انتخاب کن:</label>
+    <div class="gender-group" id="genderGroup">
+      <button class="gender-btn" data-gender="male" onclick="selectGender('male')">
+        <span class="emoji">👦</span>پسر
+      </button>
+      <button class="gender-btn" data-gender="female" onclick="selectGender('female')">
+        <span class="emoji">👧</span>دختر
+      </button>
+    </div>
+    <div id="genderWarning" class="hidden" style="color:#dc2626;text-align:center;font-size:13px;margin-bottom:8px;">لطفاً جنسیت خود را انتخاب کن!</div>
+
+    <h2 class="section-title">🎒 پایه‌ی تحصیلی‌ات را انتخاب کن</h2>
+    <div class="grade-grid" id="gradeGrid">
+      <div class="grade-card" data-grade="1"><span class="emoji">1️⃣</span>پایه اول</div>
+      <div class="grade-card" data-grade="2"><span class="emoji">2️⃣</span>پایه دوم</div>
+      <div class="grade-card" data-grade="3"><span class="emoji">3️⃣</span>پایه سوم</div>
+      <div class="grade-card" data-grade="4"><span class="emoji">4️⃣</span>پایه چهارم</div>
+      <div class="grade-card" data-grade="5"><span class="emoji">5️⃣</span>پایه پنجم</div>
+      <div class="grade-card" data-grade="6"><span class="emoji">6️⃣</span>پایه ششم</div>
+    </div>
+    <div id="gradeWarning" class="hidden" style="color:#dc2626;text-align:center;font-size:13px;margin:6px 0;">لطفاً پایه‌ات را انتخاب کن!</div>
+
+    <div class="music-box">
+      🎵 موسیقی کودکانه برای حین بازی انتخاب کن:
+      <div class="music-preset" id="musicPresetContainer">
+        <button class="preset-btn" data-music="0" onclick="selectPresetMusic(0)">🎵 شاد ۱</button>
+        <button class="preset-btn" data-music="1" onclick="selectPresetMusic(1)">🎵 شاد ۲</button>
+        <button class="preset-btn" data-music="2" onclick="selectPresetMusic(2)">🎵 آرام ۱</button>
+        <button class="preset-btn" data-music="3" onclick="selectPresetMusic(3)">🎵 آرام ۲</button>
+      </div>
+      <div style="font-size:12px;color:#6b7280;margin:4px 0;">یا می‌توانی فایل شخصی خود را آپلود کنی:</div>
+      <label class="file-btn" for="musicFileInput">انتخاب موسیقی شخصی 🎶</label>
+      <input type="file" id="musicFileInput" accept="audio/*">
+      <div class="music-status" id="musicStatus"></div>
+    </div>
+
+    <div class="theme-box">
+      🎨 دوست داری رنگ زمینه‌ی بازی را خودت انتخاب کنی؟ یکی از این تم‌ها را بزن (بازی به‌طور خودکار هم رنگ صفحه را برای هر سؤال عوض می‌کند):
+      <div class="swatch-row" id="startSwatchRow"></div>
+    </div>
+
+    <div class="qcard" style="font-size:16px;font-weight:500;">
+      سؤال‌ها به‌صورت تستی هستند. بعد از هر پاسخ، تحلیل کوتاهی می‌بینی و اگر درست جواب بدهی، یک جایزه‌ی متنوع می‌گیری 🎁 و اگر همه را کامل پاسخ بدهی، جایزه‌ی ویژه منتظرت است! 🏆
+    </div>
+
+    <button class="btn" onclick="startGame()">شروع سفر 🚀</button>
+
+    <div class="designer">
+      طراح: <b>سیروس بهزادی چگنی</b> -- سرگروه پایه‌ی چهارم شهرستان چگنی
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div class="panel hidden" id="gameScreen">
+    <div class="top-row">
+      <span id="qCounter">سؤال ۱ از ۲۰</span>
+      <span style="display:flex;align-items:center;gap:6px;">
+        <span class="badge" id="typeBadge">هوش</span>
+        <span class="qtype-tag" id="qtypeTag">تستی</span>
+        <button class="voice-btn" id="voiceToggleBtn" onclick="toggleVoice()" title="خاموش/روشن کردن صدا">🔊</button>
+      </span>
+    </div>
+    <div class="streak-row"><span class="streak-badge hidden" id="streakBadge">🔥 ۲ پاسخ درست پشت‌سرهم!</span></div>
+    <div class="train-wrap" id="trainWrap"></div>
+
+    <div class="qcard" id="qCard">
+      <span class="vehicle-badge" id="vehicleBadge">🚗</span>
+      <span class="emoji-big" id="qEmoji">🧠</span>
+      <span id="qText">متن سؤال</span>
+      <span class="vehicle-tag" id="vehicleTag">مسیر ماشین</span>
+    </div>
+
+    <div class="options" id="optionsWrap"></div>
+
+    <div class="feedback" id="feedback"></div>
+    <div class="explain-box hidden" id="explainBox"></div>
+
+    <div class="nav-row">
+      <button class="btn ghost small hidden" id="prevBtn">◀️ سؤال قبلی</button>
+      <button class="btn secondary small hidden" id="nextBtn">سؤال بعدی ⏭</button>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div class="panel hidden" id="endScreen">
+    <div id="specialPrize" class="hidden">
+      <div class="trophy-banner">
+        <div style="font-size:54px;">🏆👑🏆</div>
+        <h2>جایزه‌ی ویژه‌ی مسیر علم!</h2>
+        <p>تو تمام سؤال‌ها را کامل پاسخ دادی. تو یک قهرمان واقعی دانش هستی!</p>
+      </div>
+    </div>
+    <div class="hero-illustration" id="heroIllustration"></div>
+    <div class="score-hero" id="scoreEmoji">🎉</div>
+    <div class="score-text" id="scoreText">امتیاز شما</div>
+    <div class="score-sub" id="scoreSub"></div>
+
+    <div class="breakdown" id="breakdown"></div>
+
+    <div class="analysis-box" id="analysisBox"></div>
+    <div class="tips-box" id="tipsBox"></div>
+    <div class="review-box hidden" id="reviewBox"></div>
+
+    <div class="feedback-box">
+      <label>✍️ نظرات، انتقادات یا پیشنهادات خود را برای طراح بنویسید:</label>
+      <textarea id="feedbackText" placeholder="مثلاً: سوالات خوب بودند، اما ..."></textarea>
+    </div>
+
+    <div class="action-row">
+      <button class="btn ghost small" onclick="exportPDF()">📄 چاپ کامل PDF کارنامه</button>
+      <button class="btn ghost small" onclick="sendFeedbackToDesigner()">📤 ارسال نظرات به طراح</button>
+    </div>
+    <div class="send-status" id="sendStatus"></div>
+
+    <div class="designer-contact">
+      برای ارسال نظرات خود به طراح، <b>سیروس بهزادی چگنی</b>، روی دکمه بالا کلیک کن.<br>
+      آیدی شاد طراح: <b dir="ltr">@Sirus1364</b>
+    </div>
+
+    <button class="btn secondary" onclick="restartGame()">بازی دوباره 🔁</button>
+    <button class="btn ghost" onclick="changeGrade()">تغییر پایه تحصیلی</button>
+
+    <div class="designer">
+      طراح: <b>سیروس بهزادی چگنی</b> -- سرگروه پایه‌ی چهارم شهرستان چگنی
+    </div>
+  </div>
+
+  <div id="printArea"></div>
+
+  <footer class="credit">مسیر علم چگنی • طراحی: سیروس بهزادی چگنی</footer>
+</div>
+
+<div class="music-widget hidden" id="musicWidget">
+  <button id="musicToggleBtn" onclick="toggleMusic()">▶️</button>
+  <span class="track-name" id="trackName">موسیقی</span>
+</div>
+
+<div class="theme-widget" id="themeWidget"></div>
+<div class="prize-toast" id="prizeToast"></div>
+
+<script>
+// ================= داده‌ی سؤالات (۳۰ سؤال تستی برای هر پایه) =================
+// تمام سوالات فارسی با دقت بازبینی شده‌اند تا فقط یک پاسخ درست داشته باشند
+var QUESTIONS_BY_GRADE = {
+  "1": [
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام عدد بزرگ‌تر است؟", options:["۳","۵","۷","۲"], correct:2, explanation:"عدد ۷ از بقیه‌ی گزینه‌ها بزرگ‌تر است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام شکل گرد است؟", options:["مربع","دایره","مثلث","مستطیل"], correct:1, explanation:"دایره تنها شکلی است که هیچ گوشه‌ای ندارد و کاملاً گرد است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک با بقیه فرق دارد؟", options:["سیب","موز","گربه","پرتقال"], correct:2, explanation:"سیب، موز و پرتقال میوه‌اند، اما گربه یک حیوان است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام عدد فرد (طاق) است؟", options:["۲","۴","۷","۸"], correct:2, explanation:"عدد ۷ بر ۲ بخش‌پذیر نیست، به همین دلیل فرد (طاق) است."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۲ + ۳ = ؟", options:["۴","۵","۶","۷"], correct:1, explanation:"۲ به‌علاوه ۳ می‌شود ۵."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۵ − ۲ = ؟", options:["۲","۳","۴","۱"], correct:1, explanation:"۵ منهای ۲ می‌شود ۳."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۴ + ۳ = ؟", options:["۶","۷","۸","۹"], correct:1, explanation:"۴ به‌علاوه ۳ می‌شود ۷."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۰ − ۳ = ؟", options:["۵","۶","۷","۸"], correct:2, explanation:"۱۰ منهای ۳ می‌شود ۷."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک گیاه است؟", options:["گل","سنگ","آب","خاک"], correct:0, explanation:"گل یک گیاه است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک جانور است؟", options:["گل","گربه","میز","مداد"], correct:1, explanation:"گربه یک جانور است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"خورشید چه رنگی است؟", options:["آبی","سبز","زرد","قرمز"], correct:2, explanation:"خورشید زرد رنگ است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک مایع است؟", options:["آب","سنگ","هوا","چوب"], correct:0, explanation:"آب یک مایع است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «ب» شروع می‌شود؟", options:["باران","چراغ","درخت","گل"], correct:0, explanation:"باران با حرف «ب» شروع می‌شود."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «خ» شروع می‌شود؟", options:["خورشید","ماه","ستاره","ابر"], correct:0, explanation:"خورشید با حرف «خ» شروع می‌شود."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «م» شروع می‌شود؟", options:["کتاب","مدرسه","چراغ","گل"], correct:1, explanation:"مدرسه با حرف «م» شروع می‌شود."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «آ» شروع می‌شود؟", options:["آسمان","درخت","گل","باران"], correct:0, explanation:"آسمان با حرف «آ» شروع می‌شود."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «س» شروع می‌شود؟", options:["سیب","توپ","قند","نان"], correct:0, explanation:"کلمه‌ی «سیب» با حرف «س» آغاز می‌شود."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «د» شروع می‌شود؟", options:["درخت","گل","باران","ماه"], correct:0, explanation:"کلمه‌ی «درخت» با حرف «د» آغاز می‌شود."},
+    {type:"mc", cat:"religion", icon:"📿", q:"خداوند چند تا است؟", options:["یک","دو","سه","چهار"], correct:0, explanation:"خداوند یکتا و یگانه است."},
+    {type:"mc", cat:"religion", icon:"📿", q:"کتاب آسمانی ما مسلمانان چیست؟", options:["قرآن","تورات","انجیل","زبور"], correct:0, explanation:"قرآن کتاب آسمانی ما مسلمانان است."},
+    {type:"mc", cat:"religion", icon:"📿", q:"پیامبر ما چه نام دارد؟", options:["حضرت محمد","حضرت موسی","حضرت عیسی","حضرت ابراهیم"], correct:0, explanation:"پیامبر ما حضرت محمد (ص) است."},
+    {type:"mc", cat:"religion", icon:"📿", q:"کعبه در کدام شهر قرار دارد؟", options:["مکه","مدینه","بیت‌المقدس","کوفه"], correct:0, explanation:"کعبه در شهر مکه قرار دارد."},
+    {type:"mc", cat:"religion", icon:"📿", q:"نماز را رو به کدام سمت می‌خوانیم؟", options:["قبله","شمال","غرب","شرق"], correct:0, explanation:"مسلمانان هنگام نماز رو به قبله (کعبه) می‌ایستند."},
+    {type:"mc", cat:"religion", icon:"📿", q:"ماه مبارک ___ ماه روزه‌داری مسلمانان است.", options:["رمضان","شوال","محرم","صفر"], correct:0, explanation:"مسلمانان در ماه رمضان روزه می‌گیرند."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام شکل چهارگوش است؟", options:["مربع","دایره","مثلث","بیضی"], correct:0, explanation:"مربع چهار ضلع و چهار گوشه دارد."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام عدد زوج (جفت) است؟", options:["۳","۶","۹","۱۱"], correct:1, explanation:"عدد ۶ بر ۲ بخش‌پذیر است، پس زوج است."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۶ + ۲ = ؟", options:["۷","۸","۹","۶"], correct:1, explanation:"شش به‌علاوه‌ی دو می‌شود هشت."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۹ − ۴ = ؟", options:["۴","۵","۶","۷"], correct:1, explanation:"نه منهای چهار می‌شود پنج."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک در آسمان شب دیده می‌شود؟", options:["ماهی","ماه","سنگ","کتاب"], correct:1, explanation:"ماه در آسمان شب دیده می‌شود."}
+  ],
+  "2": [
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام عدد فرد (طاق) است؟", options:["۲","۴","۷","۸"], correct:2, explanation:"عدد ۷ بر ۲ بخش‌پذیر نیست، به همین دلیل فرد (طاق) است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک با بقیه فرق دارد؟", options:["سیب","موز","گربه","پرتقال"], correct:2, explanation:"سیب، موز و پرتقال میوه‌اند، اما گربه یک حیوان است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام عدد زوج است؟", options:["۳","۶","۹","۱۱"], correct:1, explanation:"عدد ۶ بر ۲ بخش‌پذیر است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام شکل ۴ ضلع دارد؟", options:["مربع","دایره","مثلث","بیضی"], correct:0, explanation:"مربع چهار ضلع دارد."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۵ + ۵ = ؟", options:["۱۸","۲۰","۲۲","۲۴"], correct:1, explanation:"۱۵ به‌علاوه ۵ می‌شود ۲۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۲۵ − ۱۰ = ؟", options:["۱۰","۱۵","۲۰","۲۵"], correct:1, explanation:"۲۵ منهای ۱۰ می‌شود ۱۵."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۳۰ + ۲۰ = ؟", options:["۴۰","۵۰","۶۰","۷۰"], correct:1, explanation:"۳۰ به‌علاوه ۲۰ می‌شود ۵۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۴۰ − ۱۵ = ؟", options:["۲۰","۲۵","۳۰","۳۵"], correct:1, explanation:"۴۰ منهای ۱۵ می‌شود ۲۵."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک منبع نور است؟", options:["خورشید","ماه","سنگ","خاک"], correct:0, explanation:"خورشید منبع نور طبیعی است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک درخت است؟", options:["چنار","گل","علف","خزه"], correct:0, explanation:"چنار یک درخت است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک حشره است؟", options:["پروانه","گربه","ماهی","پرنده"], correct:0, explanation:"پروانه یک حشره است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک حالت ماده نیست؟", options:["جامد","مایع","گاز","رنگ"], correct:3, explanation:"رنگ یک حالت ماده نیست."},
+    {type:"mc", cat:"fa", icon:"📖", q:"جمع کلمه «کتاب» چیست؟", options:["کتاب‌ها","کتابی","کتابچه","کتابدار"], correct:0, explanation:"«کتاب‌ها» جمع کلمه کتاب است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"مخالف کلمه «سرد» چیست؟", options:["گرم","خنک","یخی","بادی"], correct:0, explanation:"«گرم» مخالف سرد است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه صفت است؟", options:["زیبا","کتاب","میز","مدرسه"], correct:0, explanation:"«زیبا» یک صفت است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام جمله درست است؟", options:["علی کتاب خواند","کتاب علی خواند","خواند کتاب علی","علی خواند کتاب"], correct:0, explanation:"«علی کتاب خواند» یک جمله درست است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «م» شروع می‌شود؟", options:["کتاب","مدرسه","چراغ","گل"], correct:1, explanation:"مدرسه با حرف «م» شروع می‌شود."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «د» شروع می‌شود؟", options:["درخت","گل","باران","ماه"], correct:0, explanation:"کلمه‌ی «درخت» با حرف «د» آغاز می‌شود."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"خداوند چند تا است؟", options:["یک","دو","سه","چهار"], correct:0, explanation:"خداوند یکتا و یگانه است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"کتاب آسمانی ما مسلمانان چیست؟", options:["قرآن","تورات","انجیل","زبور"], correct:0, explanation:"قرآن کتاب آسمانی ما مسلمانان است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"پیامبر ما چه نام دارد؟", options:["حضرت محمد","حضرت موسی","حضرت عیسی","حضرت ابراهیم"], correct:0, explanation:"پیامبر ما حضرت محمد (ص) است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"کعبه در کدام شهر قرار دارد؟", options:["مکه","مدینه","بیت‌المقدس","کوفه"], correct:0, explanation:"کعبه در شهر مکه قرار دارد."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"نماز را رو به کدام سمت می‌خوانیم؟", options:["قبله","شمال","غرب","شرق"], correct:0, explanation:"مسلمانان هنگام نماز رو به قبله (کعبه) می‌ایستند."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"ماه مبارک ___ ماه روزه‌داری مسلمانان است.", options:["رمضان","شوال","محرم","صفر"], correct:0, explanation:"مسلمانان در ماه رمضان روزه می‌گیرند."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام شکل ۳ ضلع دارد؟", options:["مربع","دایره","مثلث","بیضی"], correct:2, explanation:"مثلث سه ضلع دارد."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک برای نوشتن استفاده می‌شود؟", options:["مداد","چاقو","قیچی","چکش"], correct:0, explanation:"مداد برای نوشتن استفاده می‌شود."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۷ + ۲ = ؟", options:["۸","۹","۱۰","۱۱"], correct:1, explanation:"هفت به‌علاوه دو می‌شود نه."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۸ − ۳ = ؟", options:["۴","۵","۶","۷"], correct:1, explanation:"هشت منهای سه می‌شود پنج."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک در آب زندگی می‌کند؟", options:["ماهی","گربه","سگ","گاو"], correct:0, explanation:"ماهی در آب زندگی می‌کند."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک میوه است؟", options:["سیب","کتاب","میز","مداد"], correct:0, explanation:"سیب یک میوه است."}
+  ],
+  "3": [
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک با بقیه فرق دارد؟", options:["گربه","سگ","ماهی","اسب"], correct:2, explanation:"گربه، سگ و اسب حیوانات خشکی‌اند اما ماهی در آب زندگی می‌کند."},
+    {type:"mc", cat:"int", icon:"🧠", q:"مداد برای نوشتن است، مثل قیچی برای ...", options:["خوردن","بریدن","خوابیدن","دیدن"], correct:1, explanation:"همان‌طور که مداد برای نوشتن است، قیچی هم برای بریدن به‌کار می‌رود."},
+    {type:"mc", cat:"int", icon:"🧠", q:"پنج‌ضلعی چند ضلع دارد؟", options:["۳","۴","۵","۶"], correct:2, explanation:"پنج‌ضلعی ۵ ضلع دارد."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام عدد بر ۳ بخش‌پذیر است؟", options:["۱۰","۱۲","۱۴","۱۶"], correct:1, explanation:"۱۲ ÷ ۳ = ۴."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۲۴ ÷ ۴ = ؟", options:["۴","۵","۶","۷"], correct:2, explanation:"۲۴ تقسیم بر ۴ می‌شود ۶."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۴۵ + ۳۵ = ؟", options:["۷۰","۸۰","۹۰","۱۰۰"], correct:1, explanation:"۴۵ به‌علاوه ۳۵ می‌شود ۸۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۸۰ − ۴۵ = ؟", options:["۳۰","۳۵","۴۰","۴۵"], correct:1, explanation:"۸۰ منهای ۴۵ می‌شود ۳۵."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۷ × ۸ = ؟", options:["۴۸","۵۶","۶۴","۷۲"], correct:1, explanation:"۷ ضرب‌در ۸ می‌شود ۵۶."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از اعضای دستگاه گوارش است؟", options:["معده","دست","پا","چشم"], correct:0, explanation:"معده یکی از اعضای دستگاه گوارش است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از سیارات منظومه شمسی است؟", options:["زهره","ماه","ستاره","سنگ"], correct:0, explanation:"زهره یکی از سیارات منظومه شمسی است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از حیوانات گیاهخوار است؟", options:["گاو","شیر","پلنگ","خوک"], correct:0, explanation:"گاو یک حیوان گیاهخوار است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از انواع ابرهاست؟", options:["ابر سفید","ابر سیاه","ابر خاکستری","همه موارد"], correct:3, explanation:"انواع مختلفی از ابرها وجود دارد."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه نقش قید دارد؟", options:["خوب","مدرسه","مداد","کتاب"], correct:0, explanation:"«خوب» یک قید است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"جمله عاطفی کدام است؟", options:["چه هوای خوبی!","هوا خوب است","هوا خوب بود","هوا خوب می‌شود"], correct:0, explanation:"«چه هوای خوبی!» یک جمله عاطفی است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"مترادف «زیبا» چیست؟", options:["قشنگ","زشت","ساده","دشوار"], correct:0, explanation:"«قشنگ» مترادف زیبا است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"متضاد «روشن» کدام است؟", options:["تاریک","بزرگ","تند","نرم"], correct:0, explanation:"«تاریک» در معنا مخالف «روشن» است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «م» شروع می‌شود؟", options:["کتاب","مدرسه","چراغ","گل"], correct:1, explanation:"مدرسه با حرف «م» شروع می‌شود."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «د» شروع می‌شود؟", options:["درخت","گل","باران","ماه"], correct:0, explanation:"کلمه‌ی «درخت» با حرف «د» آغاز می‌شود."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"اولین سوره قرآن چیست؟", options:["سوره حمد","سوره توحید","سوره قدر","سوره کوثر"], correct:0, explanation:"سوره حمد اولین سوره قرآن است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"سوره توحید درباره چیست؟", options:["یکتایی خدا","نماز","روزه","حج"], correct:0, explanation:"سوره توحید درباره یکتایی خداست."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"پیامبر اسلام در کدام شهر متولد شد؟", options:["مکه","مدینه","بیت‌المقدس","کوفه"], correct:0, explanation:"پیامبر اسلام در مکه متولد شد."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"شب قدر در کدام ماه است؟", options:["رمضان","شوال","محرم","صفر"], correct:0, explanation:"شب قدر در ماه مبارک رمضان است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"کعبه در کدام شهر قرار دارد؟", options:["مکه","مدینه","بیت‌المقدس","کوفه"], correct:0, explanation:"کعبه در شهر مکه قرار دارد."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"پیامبر ما چه نام دارد؟", options:["حضرت محمد","حضرت موسی","حضرت عیسی","حضرت ابراهیم"], correct:0, explanation:"پیامبر ما حضرت محمد (ص) است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک وسیله‌ی نقلیه است؟", options:["ماشین","کتاب","مداد","چراغ"], correct:0, explanation:"ماشین یک وسیله‌ی نقلیه است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک برای بریدن استفاده می‌شود؟", options:["قیچی","مداد","کتاب","چراغ"], correct:0, explanation:"قیچی برای بریدن استفاده می‌شود."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۳ × ۴ = ؟", options:["۱۰","۱۱","۱۲","۱۳"], correct:2, explanation:"سه ضرب‌در چهار می‌شود دوازده."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۲ ÷ ۳ = ؟", options:["۲","۳","۴","۵"], correct:2, explanation:"دوازده تقسیم بر سه می‌شود چهار."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از اندام‌های بدن است؟", options:["دست","کتاب","مداد","چراغ"], correct:0, explanation:"دست یکی از اندام‌های بدن است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک درخت است؟", options:["چنار","گل","علف","خزه"], correct:0, explanation:"چنار یک درخت است."}
+  ],
+  "4": [
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام گزینه با بقیه فرق دارد؟", options:["مثلث","مربع","دایره","اتومبیل"], correct:3, explanation:"مثلث، مربع و دایره شکل هندسی‌اند، اما اتومبیل یک وسیله‌ی نقلیه است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"پرنده به آسمان می‌رود، ماهی به ...", options:["جنگل","آب","کوه","بیابان"], correct:1, explanation:"ماهی در آب زندگی می‌کند."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام عدد بر ۳ بخش‌پذیر است؟", options:["۱۰","۱۲","۱۴","۱۶"], correct:1, explanation:"۱۲ ÷ ۳ = ۴."},
+    {type:"mc", cat:"int", icon:"🧠", q:"میانگین اعداد ۴، ۶ و ۸ کدام است؟", options:["۵","۶","۷","۸"], correct:1, explanation:"مجموع ۱۸ و تقسیم بر ۳ می‌شود ۶."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۴۰ + ۲۶۰ = ؟", options:["۳۰۰","۴۰۰","۵۰۰","۶۰۰"], correct:1, explanation:"۱۴۰ به‌علاوه ۲۶۰ می‌شود ۴۰۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۵۰۰ − ۲۷۰ = ؟", options:["۲۲۰","۲۳۰","۲۴۰","۲۵۰"], correct:1, explanation:"۵۰۰ منهای ۲۷۰ می‌شود ۲۳۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۲ × ۱۵ = ؟", options:["۱۵۰","۱۶۰","۱۸۰","۲۰۰"], correct:2, explanation:"۱۲ ضرب‌در ۱۵ می‌شود ۱۸۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۴۲۰ ÷ ۷ = ؟", options:["۵۰","۶۰","۷۰","۸۰"], correct:1, explanation:"۴۲۰ تقسیم بر ۷ می‌شود ۶۰."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از اعضای بدن انسان است که خون را پمپاژ می‌کند؟", options:["قلب","ریه","معده","کبد"], correct:0, explanation:"قلب خون را پمپاژ می‌کند."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از مواد معدنی در بدن انسان مهم است؟", options:["کلسیم","آهن","ویتامین","روی"], correct:0, explanation:"کلسیم یک ماده معدنی مهم است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از عوامل باعث تغییر فصل می‌شود؟", options:["چرخش زمین به دور خود","چرخش زمین به دور خورشید","چرخش ماه به دور زمین","همه موارد"], correct:1, explanation:"چرخش زمین به دور خورشید باعث تغییر فصل می‌شود."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از منابع انرژی تجدیدپذیر است؟", options:["نور خورشید","نفت","زغال‌سنگ","گاز طبیعی"], correct:0, explanation:"انرژی خورشیدی تمام نمی‌شود، پس تجدیدپذیر است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه نقش متمم دارد؟", options:["به مدرسه","مدرسه","زیبا","خواندن"], correct:0, explanation:"«به مدرسه» نقش متمم دارد."},
+    {type:"mc", cat:"fa", icon:"📖", q:"جمله شرطی کدام است؟", options:["اگر باران ببارد، به مدرسه نمی‌رویم","باران بارید","به مدرسه رفتیم","هوا خوب بود"], correct:0, explanation:"«اگر باران ببارد» یک جمله شرطی است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"مترادف «فرشته» چیست؟", options:["ملک","شیطان","انسان","حیوان"], correct:0, explanation:"«ملک» مترادف فرشته است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"متضاد «شجاعت» چیست؟", options:["ترس","دلیری","قدرت","ضعف"], correct:0, explanation:"«ترس» در معنا مخالف «شجاعت» است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «م» شروع می‌شود؟", options:["کتاب","مدرسه","چراغ","گل"], correct:1, explanation:"مدرسه با حرف «م» شروع می‌شود."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «د» شروع می‌شود؟", options:["درخت","گل","باران","ماه"], correct:0, explanation:"کلمه‌ی «درخت» با حرف «د» آغاز می‌شود."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"اولین سوره قرآن چیست؟", options:["سوره حمد","سوره توحید","سوره قدر","سوره کوثر"], correct:0, explanation:"سوره حمد اولین سوره قرآن است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"کدام سوره یک توحید را بیان می‌کند؟", options:["سوره توحید","سوره ناس","سوره فلق","سوره قدر"], correct:0, explanation:"سوره توحید درباره یکتایی خداست."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"نماز جماعت را چه کسی اداره می‌کند؟", options:["امام جماعت","مؤذن","خطیب","حافظ"], correct:0, explanation:"امام جماعت پیش‌نماز است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"روزه گرفتن در ماه رمضان بر مسلمانان بالغ چه حکمی دارد؟", options:["واجب","مستحب","حرام","مکروه"], correct:0, explanation:"روزه‌ی ماه رمضان یکی از واجبات دین اسلام است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"کعبه در کدام شهر قرار دارد؟", options:["مکه","مدینه","بیت‌المقدس","کوفه"], correct:0, explanation:"کعبه در شهر مکه قرار دارد."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"پیامبر ما چه نام دارد؟", options:["حضرت محمد","حضرت موسی","حضرت عیسی","حضرت ابراهیم"], correct:0, explanation:"پیامبر ما حضرت محمد (ص) است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک ابزار اندازه‌گیری است؟", options:["خط‌کش","کتاب","مداد","چراغ"], correct:0, explanation:"خط‌کش یک ابزار اندازه‌گیری است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک برای روشنایی استفاده می‌شود؟", options:["چراغ","کتاب","مداد","قیچی"], correct:0, explanation:"چراغ برای روشنایی استفاده می‌شود."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۲۵ × ۴ = ؟", options:["۸۰","۹۰","۱۰۰","۱۱۰"], correct:2, explanation:"بیست‌وپنج ضرب‌در چهار می‌شود صد."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۰۰ ÷ ۵ = ؟", options:["۱۰","۱۵","۲۰","۲۵"], correct:2, explanation:"صد تقسیم بر پنج می‌شود بیست."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از اندام‌های حسی است؟", options:["چشم","دست","پا","کبد"], correct:0, explanation:"چشم یکی از اندام‌های حسی است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از سیارات زمینی است؟", options:["زهره","مشتری","زحل","نپتون"], correct:0, explanation:"زهره یک سیاره زمینی است."}
+  ],
+  "5": [
+    {type:"mc", cat:"int", icon:"🧠", q:"عدد اول (prime) کدام است؟", options:["۹","۱۵","۱۷","۲۱"], correct:2, explanation:"۱۷ فقط بر ۱ و خودش بخش‌پذیر است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام گزینه با بقیه فرق دارد؟", options:["مثلث","مربع","دایره","هرم"], correct:3, explanation:"مثلث، مربع و دایره شکل‌های دوبعدی‌اند، اما هرم یک شکل سه‌بعدی است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"اگر ۳ کارگر در ۶ روز یک دیوار را می‌سازند، ۶ کارگر در چند روز می‌سازند؟", options:["۱","۳","۶","۱۲"], correct:1, explanation:"تعداد کارگرها دو برابر شده، پس زمان نصف می‌شود: ۳ روز."},
+    {type:"mc", cat:"int", icon:"🧠", q:"در الگوی ۲، ۵، ۱۰، ۱۷، ۲۶ عدد بعدی چیست؟", options:["۳۵","۳۶","۳۷","۳۸"], correct:2, explanation:"تفاضل‌ها ۳، ۵، ۷، ۹ هستند، تفاضل بعدی ۱۱ و عدد ۳۷ است."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۲۴۵ + ۳۸۵ = ؟", options:["۶۲۰","۶۳۰","۶۴۰","۶۵۰"], correct:1, explanation:"۲۴۵ به‌علاوه ۳۸۵ می‌شود ۶۳۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۷۵۰ − ۴۸۰ = ؟", options:["۲۶۰","۲۷۰","۲۸۰","۲۹۰"], correct:1, explanation:"۷۵۰ منهای ۴۸۰ می‌شود ۲۷۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۲۵ × ۱۲ = ؟", options:["۲۵۰","۲۷۵","۳۰۰","۳۲۵"], correct:2, explanation:"۲۵ ضرب‌در ۱۲ می‌شود ۳۰۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۸۴۰ ÷ ۶ = ؟", options:["۱۲۰","۱۳۰","۱۴۰","۱۵۰"], correct:2, explanation:"۸۴۰ تقسیم بر ۶ می‌شود ۱۴۰."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از اجزای خون است؟", options:["گلبول قرمز","گلبول سفید","پلاکت","همه موارد"], correct:3, explanation:"همه موارد از اجزای خون هستند."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از انواع بافت است؟", options:["بافت ماهیچه‌ای","بافت عصبی","بافت پیوندی","همه موارد"], correct:3, explanation:"همه موارد انواع بافت هستند."},
+    {type:"mc", cat:"science", icon:"🔬", q:"نزدیک‌ترین سیاره به خورشید کدام است؟", options:["عطارد","زهره","زمین","مریخ"], correct:0, explanation:"عطارد نزدیک‌ترین سیاره به خورشید است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"اصلی‌ترین محل خون‌سازی در بدن کدام است؟", options:["مغز استخوان","کبد","طحال","کلیه"], correct:0, explanation:"مغز استخوان مهم‌ترین محل ساخته‌شدن سلول‌های خونی است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام یک از آرایه‌های ادبی است؟", options:["تشبیه","استعاره","کنایه","همه موارد"], correct:3, explanation:"همه موارد از آرایه‌های ادبی هستند."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه نقش قید مکان دارد؟", options:["اینجا","دیروز","امروز","فردا"], correct:0, explanation:"«اینجا» قید مکان است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"در عبارت «چشمانش مثل ستاره می‌درخشید» کدام آرایه به‌کار رفته؟", options:["تشبیه","کنایه","جناس","تضاد"], correct:0, explanation:"در تشبیه، دو چیز با «مثل» به‌هم مانند می‌شوند."},
+    {type:"mc", cat:"fa", icon:"📖", q:"متضاد «آغاز» چیست؟", options:["پایان","شروع","ابتداء","نخست"], correct:0, explanation:"«پایان» در معنا مخالف «آغاز» است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «م» شروع می‌شود؟", options:["کتاب","مدرسه","چراغ","گل"], correct:1, explanation:"مدرسه با حرف «م» شروع می‌شود."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «د» شروع می‌شود؟", options:["درخت","گل","باران","ماه"], correct:0, explanation:"کلمه‌ی «درخت» با حرف «د» آغاز می‌شود."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"آخرین پیامبر الهی چه کسی است؟", options:["حضرت محمد(ص)","حضرت عیسی","حضرت موسی","حضرت ابراهیم"], correct:0, explanation:"حضرت محمد(ص) خاتم پیامبران است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"نام دیگر قرآن که به معنای جداکننده‌ی حق از باطل است چیست؟", options:["فرقان","مجید","کریم","عظیم"], correct:0, explanation:"«فرقان» یکی از نام‌های قرآن کریم است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"کدام یک از پیامبران اولوالعزم است؟", options:["حضرت موسی","حضرت یحیی","حضرت لوط","حضرت هود"], correct:0, explanation:"پیامبران اولوالعزم: نوح، ابراهیم، موسی، عیسی و محمد(ص)."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"اولین امام شیعیان چه کسی بود؟", options:["حضرت علی","حضرت حسن","حضرت حسین","حضرت سجاد"], correct:0, explanation:"حضرت علی(ع) اولین امام شیعیان است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"کعبه در کدام شهر قرار دارد؟", options:["مکه","مدینه","بیت‌المقدس","کوفه"], correct:0, explanation:"کعبه در شهر مکه قرار دارد."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"پیامبر ما چه نام دارد؟", options:["حضرت محمد","حضرت موسی","حضرت عیسی","حضرت ابراهیم"], correct:0, explanation:"پیامبر ما حضرت محمد (ص) است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک برای اندازه‌گیری دما استفاده می‌شود؟", options:["دماسنج","خط‌کش","کتاب","مداد"], correct:0, explanation:"دماسنج برای اندازه‌گیری دما استفاده می‌شود."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک برای نوشتن استفاده نمی‌شود؟", options:["مداد","خودکار","قیچی","ماژیک"], correct:2, explanation:"قیچی برای بریدن استفاده می‌شود، نه نوشتن."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۵ × ۶ = ؟", options:["۸۰","۹۰","۱۰۰","۱۱۰"], correct:1, explanation:"پانزده ضرب‌در شش می‌شود نود."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۴۴ ÷ ۱۲ = ؟", options:["۱۰","۱۱","۱۲","۱۳"], correct:2, explanation:"صدوچهل‌وچهار تقسیم بر دوازده می‌شود دوازده."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از فرآیندهای فتوسنتز است؟", options:["تبدیل نور به انرژی","تبدیل آب به بخار","تبدیل سنگ به خاک","تبدیل هوا به باد"], correct:0, explanation:"فتوسنتز تبدیل نور خورشید به انرژی است."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از گازهای گلخانه‌ای است؟", options:["دی‌اکسید کربن","اکسیژن","نیتروژن","هیدروژن"], correct:0, explanation:"دی‌اکسید کربن یکی از گازهای گلخانه‌ای است."}
+  ],
+  "6": [
+    {type:"mc", cat:"int", icon:"🧠", q:"اگر ۳ کارگر در ۶ روز یک دیوار را می‌سازند، ۶ کارگر در چند روز می‌سازند؟", options:["۱","۳","۶","۱۲"], correct:1, explanation:"تعداد کارگرها دو برابر شده، پس زمان نصف می‌شود: ۳ روز."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام گزینه با بقیه فرق دارد؟", options:["لاک‌پشت","خرگوش","مار","مورچه"], correct:2, explanation:"لاک‌پشت، خرگوش و مورچه پا دارند، اما مار پا ندارد."},
+    {type:"mc", cat:"int", icon:"🧠", q:"در الگوی ۲، ۵، ۱۰، ۱۷، ۲۶ عدد بعدی چیست؟", options:["۳۵","۳۶","۳۷","۳۸"], correct:2, explanation:"تفاضل‌ها ۳، ۵، ۷، ۹ هستند، تفاضل بعدی ۱۱ و عدد ۳۷ است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"نقطه‌ی مقابل شمال چیست؟", options:["جنوب","شرق","غرب","شمال‌غرب"], correct:0, explanation:"نقطه‌ی مقابل شمال، جنوب است."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۲۵ × ۸ = ؟", options:["۹۰۰","۱۰۰۰","۱۱۰۰","۱۲۰۰"], correct:1, explanation:"۱۲۵ ضرب‌در ۸ می‌شود ۱۰۰۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۴۰۰ ÷ ۷ = ؟", options:["۱۸۰","۱۹۰","۲۰۰","۲۱۰"], correct:2, explanation:"۱۴۰۰ تقسیم بر ۷ می‌شود ۲۰۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۲۴۰ + ۳۶۰ = ؟", options:["۵۰۰","۶۰۰","۷۰۰","۸۰۰"], correct:1, explanation:"۲۴۰ به‌علاوه ۳۶۰ می‌شود ۶۰۰."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۸۵۰ − ۴۷۰ = ؟", options:["۳۷۰","۳۸۰","۳۹۰","۴۰۰"], correct:1, explanation:"۸۵۰ منهای ۴۷۰ می‌شود ۳۸۰."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از اجزای سلول است؟", options:["هسته","غشا","سیتوپلاسم","همه موارد"], correct:3, explanation:"همه موارد از اجزای سلول هستند."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از انواع رابطه در اکوسیستم است؟", options:["شکار و شکارچی","رقابت","همزیستی","همه موارد"], correct:3, explanation:"همه موارد روابط در اکوسیستم هستند."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از عوامل فیزیکی محیط است؟", options:["نور","دما","آب","همه موارد"], correct:3, explanation:"همه موارد عوامل فیزیکی محیط هستند."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از انواع انرژی است؟", options:["انرژی جنبشی","انرژی پتانسیل","انرژی حرارتی","همه موارد"], correct:3, explanation:"همه موارد انواع انرژی هستند."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام یک از انواع جمله از نظر معناست؟", options:["خبری","پرسشی","عاطفی","همه موارد"], correct:3, explanation:"همه موارد انواع جمله از نظر معنا هستند."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه نقش قید مکان دارد؟", options:["اینجا","دیروز","امروز","فردا"], correct:0, explanation:"«اینجا» قید مکان است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام جمله مجهول است؟", options:["کتاب خوانده شد","علی کتاب خواند","کتاب خوانده است","علی در حال خواندن است"], correct:0, explanation:"«کتاب خوانده شد» یک جمله مجهول است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"مترادف «هوشیار» چیست؟", options:["زیرک","بی‌دقت","خواب‌آلود","گیج"], correct:0, explanation:"«زیرک» مترادف هوشیار است."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «م» شروع می‌شود؟", options:["کتاب","مدرسه","چراغ","گل"], correct:1, explanation:"مدرسه با حرف «م» شروع می‌شود."},
+    {type:"mc", cat:"fa", icon:"📖", q:"کدام کلمه با «د» شروع می‌شود؟", options:["درخت","گل","باران","ماه"], correct:0, explanation:"کلمه‌ی «درخت» با حرف «د» آغاز می‌شود."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"اولین سوره قرآن چیست؟", options:["سوره حمد","سوره توحید","سوره قدر","سوره کوثر"], correct:0, explanation:"سوره حمد اولین سوره قرآن است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"کدام سوره یک توحید را بیان می‌کند؟", options:["سوره توحید","سوره ناس","سوره فلق","سوره قدر"], correct:0, explanation:"سوره توحید درباره یکتایی خداست."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"پیامبر اسلام در کدام شهر متولد شد؟", options:["مکه","مدینه","بیت‌المقدس","کوفه"], correct:0, explanation:"پیامبر اسلام در مکه متولد شد."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"کتاب آسمانی ما مسلمانان چیست؟", options:["قرآن","تورات","انجیل","زبور"], correct:0, explanation:"قرآن کتاب آسمانی ما مسلمانان است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"نماز جماعت را چه کسی اداره می‌کند؟", options:["امام جماعت","مؤذن","خطیب","حافظ"], correct:0, explanation:"امام جماعت پیش‌نماز است."},
+    {type:"mc", cat:"religion", icon:"🕌", q:"روزه گرفتن در ماه رمضان بر مسلمانان بالغ چه حکمی دارد؟", options:["واجب","مستحب","حرام","مکروه"], correct:0, explanation:"روزه‌ی ماه رمضان یکی از واجبات دین اسلام است."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک برای اندازه‌گیری زمان استفاده می‌شود؟", options:["ساعت","دماسنج","خط‌کش","ترازو"], correct:0, explanation:"ساعت برای اندازه‌گیری زمان استفاده می‌شود."},
+    {type:"mc", cat:"int", icon:"🧠", q:"کدام یک برای اندازه‌گیری وزن استفاده می‌شود؟", options:["ترازو","ساعت","دماسنج","خط‌کش"], correct:0, explanation:"ترازو برای اندازه‌گیری وزن استفاده می‌شود."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۲۵ × ۲۵ = ؟", options:["۵۰۰","۶۰۰","۶۲۵","۷۰۰"], correct:2, explanation:"بیست‌وپنج ضرب‌در بیست‌وپنج می‌شود ششصدوبیست‌وپنج."},
+    {type:"mc", cat:"math", icon:"🔢", q:"۱۰۰۰ ÷ ۸ = ؟", options:["۱۰۰","۱۲۰","۱۲۵","۱۵۰"], correct:2, explanation:"هزار تقسیم بر هشت می‌شود صدوبیست‌وپنج."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از فرآیندهای بدن انسان است؟", options:["تنفس","گوارش","گردش خون","همه موارد"], correct:3, explanation:"همه موارد فرآیندهای بدن انسان هستند."},
+    {type:"mc", cat:"science", icon:"🔬", q:"کدام یک از سیارات بزرگ‌تر است؟", options:["مشتری","زمین","زهره","مریخ"], correct:0, explanation:"مشتری بزرگ‌ترین سیاره منظومه شمسی است."}
+  ]
+};
+
+// ================= موسیقی‌های کودکانه (۴ قطعه) =================
+var PRESET_MUSICS = [
+  {name:"🎵 شاد ۱", url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
+  {name:"🎵 شاد ۲", url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"},
+  {name:"🎵 آرام ۱", url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"},
+  {name:"🎵 آرام ۲", url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"}
+];
+var selectedPreset = -1;
+
+function selectPresetMusic(idx){
+  selectedPreset = idx;
+  var btns = document.querySelectorAll(".preset-btn");
+  for(var i=0;i<btns.length;i++){ 
+    btns[i].classList.remove("active");
+    btns[i].classList.remove("playing");
+  }
+  btns[idx].classList.add("active");
+  
+  var music = PRESET_MUSICS[idx];
+  if(music.url){
+    bgMusic.src = music.url;
+    musicStatus.textContent = "🎶 در حال پخش: " + music.name;
+    trackName.textContent = music.name;
+    musicWidget.classList.remove("hidden");
+    musicPlaying = true;
+    // قطع صدای سخنگو
+    voiceEnabled = false;
+    document.getElementById("voiceToggleBtn").textContent = "🔇";
+    document.getElementById("voiceToggleBtn").classList.add("muted");
+    speechSynthesis.cancel();
+    
+    // پخش موسیقی
+    bgMusic.play().then(function(){
+      musicToggleBtn.textContent = "⏸";
+      btns[idx].classList.add("playing");
+    }).catch(function(e){
+      musicStatus.textContent = "⚠️ خطا در پخش: " + e.message;
+      console.log("خطای پخش موسیقی:", e);
+    });
+  } else {
+    musicStatus.textContent = "⚠️ فایل موسیقی موجود نیست.";
+  }
+}
+
+// ================= تم‌های رنگی صفحه =================
+var THEMES = [
+  {bg:"linear-gradient(160deg,#2b6777,#52ab98 55%,#a8d8c9)", shapes:["🐬","🌊","🐠","🐢"], color:"#52ab98"},
+  {bg:"linear-gradient(160deg,#1e1b4b,#4c1d95 55%,#7c3aed)", shapes:["🚀","🪐","⭐","☄️"], color:"#4c1d95"},
+  {bg:"linear-gradient(160deg,#7c2d12,#ea580c 55%,#fbbf24)", shapes:["🌅","🦩","🌴","🐚"], color:"#ea580c"},
+  {bg:"linear-gradient(160deg,#166534,#4ade80 55%,#d9f99d)", shapes:["🦋","🌸","🐝","🍃"], color:"#4ade80"},
+  {bg:"linear-gradient(160deg,#831843,#ec4899 55%,#fbcfe8)", shapes:["🍭","🎈","🧁","🎀"], color:"#ec4899"},
+  {bg:"linear-gradient(160deg,#0c4a6e,#38bdf8 55%,#e0f2fe)", shapes:["❄️","⛄","🌨️","🧣"], color:"#38bdf8"},
+  {bg:"linear-gradient(160deg,#3f2d1c,#a16207 55%,#fde68a)", shapes:["🦁","🐘","🌴","🦒"], color:"#a16207"}
+];
+var manualThemeLock = false;
+var manualThemeIdx = 0;
+
+function applyTheme(idx){
+  var t = THEMES[idx % THEMES.length];
+  document.body.style.background = t.bg;
+  var clouds = document.querySelectorAll(".cloud");
+  for(var i=0;i<clouds.length;i++){
+    clouds[i].textContent = t.shapes[i % t.shapes.length];
+  }
+}
+function updateBackgroundFor(idx){
+  applyTheme(manualThemeLock ? manualThemeIdx : idx);
+}
+function buildSwatches(containerId, widget){
+  var row = document.getElementById(containerId);
+  row.innerHTML = "";
+  THEMES.forEach(function(t, i){
+    var s = document.createElement("div");
+    s.className = "swatch";
+    s.style.background = t.color;
+    s.title = "این تم را انتخاب کن";
+    s.onclick = function(){
+      manualThemeLock = true;
+      manualThemeIdx = i;
+      applyTheme(i);
+    };
+    row.appendChild(s);
+  });
+  var autoBtn = document.createElement("div");
+  autoBtn.className = "swatch auto";
+  autoBtn.textContent = "🔄";
+  autoBtn.title = "رنگ خودکار برای هر سؤال";
+  autoBtn.onclick = function(){
+    manualThemeLock = false;
+    applyTheme(viewIndex || 0);
+  };
+  row.appendChild(autoBtn);
+}
+
+// ================= حالت بازی =================
+var QUESTIONS = [];
+var current = 0;
+var viewIndex = 0;
+var score = 0;
+var results = [];
+var wrongAnswers = [];
+var answeredLog = [];
+var playerName = "";
+var playerGender = "";
+var selectedGrade = null;
+var RELIGION_LABEL = "قرآن / هدیه‌های آسمانی";
+var voiceEnabled = true;
+var musicPlaying = false;
+
+var PRAISE_WORDS = ["تیزهوش","نابغه","عالی","درخشان","ستاره","قهرمان","فوق‌العاده","باهوش","خفن","عالی‌جان"];
+function randomPraise(){ return PRAISE_WORDS[Math.floor(Math.random()*PRAISE_WORDS.length)]; }
+
+var GENERAL_TIPS = [
+  "هر روز چند دقیقه درباره‌ی یک سؤال «اگر...چه می‌شد؟» فکر کن.",
+  "یک دفترچه‌ی «ایده‌ها» داشته باش و هر فکر جالبی به ذهنت رسید، آن را بنویس.",
+  "هر روز یک آیه از قرآن کریم را با ترجمه بخوان.",
+  "با خانواده‌ات درباره‌ی یک موضوع علمی که امروز یاد گرفتی صحبت کن.",
+  "به بزرگ‌ترها با احترام سلام کن و با آن‌ها مؤدبانه صحبت کن.",
+  "یک بازی ریاضی جدید با اعداد اطرافت (مثل پلاک ماشین‌ها) بساز.",
+  "درباره‌ی یک کلمه‌ی جدید فارسی که یاد گرفتی، یک جمله بساز.",
+  "به فقرا و نیازمندان کمک کن، حتی با یک لبخند یا کار کوچک.",
+  "با دوستانت درباره‌ی یک موضوع علمی جالب گفت‌وگو کن.",
+  "هر شب پیش از خواب، یکی از کارهای خوبی که امروز انجام دادی را به یاد بیاور."
+];
+function pickRandomTips(count){
+  var shuffled = GENERAL_TIPS.slice();
+  for(var i=shuffled.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp = shuffled[i]; shuffled[i]=shuffled[j]; shuffled[j]=tmp;
+  }
+  return shuffled.slice(0,count);
+}
+
+// ================= جوایز =================
+var PRIZE_POOLS = {
+  male_young: ["🚗 ماشین اسباب‌بازی","🤖 ربات کوچولو","⚽ توپ فوتبال","🚁 هلیکوپتر کنترلی","🚂 قطار اسباب‌بازی"],
+  male_older: ["🚲 دوچرخه","⌚ ساعت هوشمند","🎮 کنسول بازی","📱 تبلت آموزشی","🏀 توپ بسکتبال"],
+  female_young: ["🎎 عروسک","👑 تاج پرنسسی","🧸 خرس عروسکی","🎨 جعبه رنگ‌آمیزی","🦋 گیره‌ی مو"],
+  female_older: ["🚲 دوچرخه","💍 ست جواهرات کودکانه","📱 تبلت آموزشی","🎨 کیف نقاشی حرفه‌ای","👛 کیف دستی رنگی"],
+  neutral: ["📚 کتاب داستان","🧩 پازل جذاب","🖍️ مدادرنگی","⭐ ستاره‌ی افتخار","🎁 جعبه‌ی هدیه‌ی شگفت‌انگیز","🍬 بسته شیرینی"]
+};
+function ageGroupForGrade(grade){
+  return (grade === "1" || grade === "2" || grade === "3") ? "young" : "older";
+}
+function pickPrize(){
+  var ageGroup = ageGroupForGrade(selectedGrade);
+  var genderKey = (playerGender === "female" ? "female" : "male") + "_" + ageGroup;
+  var useNeutral = Math.random() < 0.3;
+  var pool = useNeutral ? PRIZE_POOLS.neutral : PRIZE_POOLS[genderKey];
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function showPrizeCross(){
+  var prize = pickPrize();
+  var emoji = prize.split(" ")[0] || "🎁";
+  var label = prize;
+  
+  var container = document.createElement("div");
+  container.className = "prize-cross";
+  container.innerHTML = `
+    <div class="prize-content">
+      <div style="font-size:clamp(60px,15vw,140px);">${emoji}</div>
+      <span class="prize-label">🎁 ${label}</span>
+    </div>
+  `;
+  document.body.appendChild(container);
+  
+  setTimeout(function(){
+    container.classList.add("fade-out");
+    setTimeout(function(){
+      container.remove();
+    }, 600);
+  }, 1800);
+  
+  var toast = document.getElementById("prizeToast");
+  toast.textContent = "🎁 جایزه‌ی تو: " + label + "!";
+  toast.classList.add("show");
+  setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+}
+
+function toFa(n){
+  var digits = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+  return String(n).split("").map(function(d){ return digits[d] || d; }).join("");
+}
+
+// ================= گفتار (Text-to-Speech) =================
+var voiceReady = false;
+var faVoice = null;
+
+function initVoice(){
+  if(voiceReady) return;
+  var voices = speechSynthesis.getVoices();
+  for(var i=0; i<voices.length; i++){
+    if(voices[i].lang === "fa-IR" || voices[i].lang === "fa") {
+      faVoice = voices[i];
+      break;
+    }
+  }
+  if(!faVoice){
+    for(var i=0; i<voices.length; i++){
+      if(voices[i].lang.indexOf("fa") !== -1){
+        faVoice = voices[i];
+        break;
+      }
+    }
+  }
+  voiceReady = true;
+}
+
+function speak(text, callback){
+  if(!voiceEnabled || musicPlaying) {
+    if(callback) callback();
+    return;
+  }
+  
+  if(!voiceReady){
+    initVoice();
+  }
+  
+  var utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "fa-IR";
+  utterance.rate = 0.9;
+  utterance.pitch = 1.1;
+  if(faVoice){
+    utterance.voice = faVoice;
+  }
+  if(callback){
+    utterance.onend = callback;
+  }
+  speechSynthesis.speak(utterance);
+}
+
+if(window.speechSynthesis){
+  speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = function(){
+    initVoice();
+  };
+}
+
+function toggleVoice(){
+  voiceEnabled = !voiceEnabled;
+  var btn = document.getElementById("voiceToggleBtn");
+  btn.textContent = voiceEnabled ? "🔊" : "🔇";
+  btn.classList.toggle("muted", !voiceEnabled);
+  if(!voiceEnabled){
+    speechSynthesis.cancel();
+  }
+}
+
+// ================= انتخاب جنسیت =================
+function selectGender(gender){
+  playerGender = gender;
+  var btns = document.querySelectorAll(".gender-btn");
+  for(var i=0;i<btns.length;i++){ btns[i].classList.remove("selected"); }
+  document.querySelector('.gender-btn[data-gender="'+gender+'"]').classList.add("selected");
+  document.getElementById("genderWarning").classList.add("hidden");
+}
+
+// ================= المان‌ها =================
+var startScreen = document.getElementById("startScreen");
+var gameScreen = document.getElementById("gameScreen");
+var endScreen = document.getElementById("endScreen");
+var trainWrap = document.getElementById("trainWrap");
+var qCounter = document.getElementById("qCounter");
+var typeBadge = document.getElementById("typeBadge");
+var qtypeTag = document.getElementById("qtypeTag");
+var qText = document.getElementById("qText");
+var qEmoji = document.getElementById("qEmoji");
+var optionsWrap = document.getElementById("optionsWrap");
+var feedback = document.getElementById("feedback");
+var explainBox = document.getElementById("explainBox");
+var prevBtn = document.getElementById("prevBtn");
+var nextBtn = document.getElementById("nextBtn");
+var qCard = document.getElementById("qCard");
+var vehicleBadge = document.getElementById("vehicleBadge");
+var vehicleTag = document.getElementById("vehicleTag");
+var streakBadge = document.getElementById("streakBadge");
+var heroIllustration = document.getElementById("heroIllustration");
+var sendStatus = document.getElementById("sendStatus");
+
+var typeLabel = {int:"هوش", math:"ریاضی", science:"علوم", fa:"فارسی", religion:"قرآن / هدیه‌های آسمانی"};
+var qtypeLabel = {mc:"تستی"};
+var DESIGNER_NAME = "سیروس بهزادی چگنی";
+var DESIGNER_ID = "Sirus1364";
+var currentStreak = 0;
+var bestStreak = 0;
+
+// ================= تنوع بصری کارت سؤال =================
+var VEHICLE_THEMES = [
+  {emoji:"🚗", label:"مسیر ماشین"},
+  {emoji:"🚂", label:"مسیر قطار"},
+  {emoji:"🚀", label:"مسیر موشک"},
+  {emoji:"🎈", label:"مسیر بادکنک"},
+  {emoji:"⛵", label:"مسیر قایق"},
+  {emoji:"✈️", label:"مسیر هواپیما"},
+  {emoji:"🚌", label:"مسیر اتوبوس"},
+  {emoji:"🚲", label:"مسیر دوچرخه"},
+  {emoji:"🚁", label:"مسیر بالگرد"},
+  {emoji:"🛰️", label:"مسیر ماهواره"}
+];
+function applyQuestionShape(idx){
+  qCard.className = "qcard qshape-" + (idx % 8);
+  var v = VEHICLE_THEMES[idx % VEHICLE_THEMES.length];
+  vehicleBadge.textContent = v.emoji;
+  vehicleTag.textContent = v.label;
+}
+
+function updateStreak(isCorrect){
+  if(isCorrect){
+    currentStreak++;
+    if(currentStreak > bestStreak) bestStreak = currentStreak;
+  } else {
+    currentStreak = 0;
+  }
+  if(currentStreak >= 2){
+    streakBadge.textContent = "🔥 " + toFa(currentStreak) + " پاسخ درست پشت‌سرهم! آفرین";
+    streakBadge.classList.remove("hidden");
+  } else {
+    streakBadge.classList.add("hidden");
+  }
+}
+
+// ================= انتخاب پایه =================
+var gradeCards = document.querySelectorAll(".grade-card");
+for(var g=0; g<gradeCards.length; g++){
+  gradeCards[g].addEventListener("click", function(){
+    var cards = document.querySelectorAll(".grade-card");
+    for(var c=0;c<cards.length;c++){ cards[c].classList.remove("selected"); }
+    this.classList.add("selected");
+    selectedGrade = this.dataset.grade;
+    document.getElementById("gradeWarning").classList.add("hidden");
+  });
+}
+
+// ================= موسیقی =================
+var bgMusic = document.getElementById("bgMusic");
+var musicWidget = document.getElementById("musicWidget");
+var musicToggleBtn = document.getElementById("musicToggleBtn");
+var trackName = document.getElementById("trackName");
+var musicStatus = document.getElementById("musicStatus");
+
+document.getElementById("musicFileInput").addEventListener("change", function(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var url = URL.createObjectURL(file);
+  bgMusic.src = url;
+  musicStatus.textContent = "🎶 انتخاب شد: " + file.name;
+  trackName.textContent = file.name;
+  musicWidget.classList.remove("hidden");
+  musicPlaying = true;
+  voiceEnabled = false;
+  document.getElementById("voiceToggleBtn").textContent = "🔇";
+  document.getElementById("voiceToggleBtn").classList.add("muted");
+  speechSynthesis.cancel();
+  bgMusic.play().then(function(){ musicToggleBtn.textContent = "⏸"; }).catch(function(){ musicToggleBtn.textContent = "▶️"; });
+  // رفع انتخاب preset
+  var btns = document.querySelectorAll(".preset-btn");
+  for(var i=0;i<btns.length;i++){ 
+    btns[i].classList.remove("active");
+    btns[i].classList.remove("playing");
+  }
+  selectedPreset = -1;
+});
+
+function toggleMusic(){
+  if(bgMusic.paused){
+    bgMusic.play();
+    musicToggleBtn.textContent = "⏸";
+    musicPlaying = true;
+    voiceEnabled = false;
+    document.getElementById("voiceToggleBtn").textContent = "🔇";
+    document.getElementById("voiceToggleBtn").classList.add("muted");
+    speechSynthesis.cancel();
+  } else {
+    bgMusic.pause();
+    musicToggleBtn.textContent = "▶️";
+    musicPlaying = false;
+    voiceEnabled = true;
+    document.getElementById("voiceToggleBtn").textContent = "🔊";
+    document.getElementById("voiceToggleBtn").classList.remove("muted");
+  }
+}
+
+// ================= جریان بازی =================
+function startGame(){
+  var nameInput = document.getElementById("playerNameInput");
+  var name = nameInput.value.trim();
+  var ok = true;
+  if(!name){ document.getElementById("nameWarning").classList.remove("hidden"); ok=false; }
+  if(!playerGender){ document.getElementById("genderWarning").classList.remove("hidden"); ok=false; }
+  if(!selectedGrade){ document.getElementById("gradeWarning").classList.remove("hidden"); ok=false; }
+  if(!ok) return;
+
+  playerName = name;
+  QUESTIONS = prepareQuestions(selectedGrade);
+  RELIGION_LABEL = (selectedGrade === "1") ? "قرآن" : "هدیه‌های آسمانی";
+  typeLabel.religion = RELIGION_LABEL;
+
+  current = 0; viewIndex = 0; score = 0; currentStreak = 0; bestStreak = 0;
+  results = []; wrongAnswers = []; answeredLog = new Array(QUESTIONS.length).fill(null);
+
+  buildTrain();
+  startScreen.classList.add("hidden");
+  endScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+  showQuestionAt(0);
+}
+
+function restartGame(){
+  QUESTIONS = prepareQuestions(selectedGrade);
+  current = 0; viewIndex = 0; score = 0; currentStreak = 0; bestStreak = 0;
+  results = []; wrongAnswers = []; answeredLog = new Array(QUESTIONS.length).fill(null);
+  buildTrain();
+  endScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+  showQuestionAt(0);
+}
+
+function shuffleArray(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function prepareQuestions(grade){
+  var base = QUESTIONS_BY_GRADE[grade];
+  var cloned = base.map(function(q){
+    var copy = JSON.parse(JSON.stringify(q));
+    if(copy.type === "mc"){
+      var indices = shuffleArray(copy.options.map(function(_, i){ return i; }));
+      var newOptions = indices.map(function(i){ return copy.options[i]; });
+      var newCorrect = indices.indexOf(copy.correct);
+      copy.options = newOptions;
+      copy.correct = newCorrect;
+    }
+    return copy;
+  });
+  return shuffleArray(cloned);
+}
+
+function changeGrade(){
+  endScreen.classList.add("hidden");
+  gameScreen.classList.add("hidden");
+  startScreen.classList.remove("hidden");
+}
+
+function buildTrain(){
+  trainWrap.innerHTML = "";
+  for(var i=0;i<QUESTIONS.length;i++){
+    var carriage = document.createElement("div");
+    carriage.className = "train-carriage";
+    carriage.dataset.idx = i;
+    carriage.textContent = i+1;
+    (function(idx){
+      carriage.addEventListener("click", function(){
+        if(answeredLog[idx] || idx === current){ showQuestionAt(idx); }
+      });
+    })(i);
+    trainWrap.appendChild(carriage);
+  }
+}
+function refreshTrain(idx){
+  var carriages = trainWrap.children;
+  for(var i=0;i<carriages.length;i++){
+    carriages[i].className = "train-carriage";
+    if(answeredLog[i]){ carriages[i].classList.add("done", QUESTIONS[i].cat); }
+    if(i === idx){ carriages[i].classList.add("current"); }
+  }
+}
+
+function showExplanation(text){
+  if(text){
+    explainBox.innerHTML = "<b>💡 تحلیل پاسخ</b>" + text;
+    explainBox.classList.remove("hidden");
+  } else {
+    explainBox.classList.add("hidden");
+  }
+}
+
+function showQuestionAt(idx){
+  viewIndex = idx;
+  var q = QUESTIONS[idx];
+  var log = answeredLog[idx];
+
+  updateBackgroundFor(idx);
+  applyQuestionShape(idx);
+
+  qCounter.textContent = "سؤال " + toFa(idx+1) + " از " + toFa(QUESTIONS.length);
+  typeBadge.textContent = q.icon + " " + typeLabel[q.cat];
+  typeBadge.className = "badge " + q.cat;
+  qtypeTag.textContent = qtypeLabel[q.type];
+  qEmoji.textContent = q.icon || "🧠";
+  qText.textContent = q.q;
+  if(q.cat === "math"){
+    qText.style.direction = "ltr";
+    qText.style.unicodeBidi = "embed";
+  } else {
+    qText.style.direction = "";
+    qText.style.unicodeBidi = "";
+  }
+
+  feedback.textContent = ""; feedback.className = "feedback";
+  explainBox.classList.add("hidden");
+  prevBtn.classList.toggle("hidden", idx === 0);
+  prevBtn.onclick = function(){ if(idx > 0) showQuestionAt(idx-1); };
+  nextBtn.classList.add("hidden");
+
+  optionsWrap.classList.remove("hidden");
+  optionsWrap.innerHTML = "";
+  q.options.forEach(function(opt, i){
+    var btn = document.createElement("button");
+    btn.className = "opt";
+    if(q.cat === "math") btn.classList.add("ltr-math");
+    btn.textContent = opt;
+    if(log){
+      btn.classList.add("disabled");
+      if(i === q.correct) btn.classList.add("correct");
+      if(log.chosenIdx === i && i !== q.correct) btn.classList.add("wrong");
+    } else {
+      btn.onclick = function(){ selectMC(idx, i, this); };
+    }
+    optionsWrap.appendChild(btn);
+  });
+
+  if(log){
+    var title = playerGender === "female" ? "خانم" : "آقا";
+    if(log.isCorrect){
+      feedback.textContent = "آفرین " + playerName + " " + title + "، " + (log.praise || randomPraise()) + " هستی! پاسخ درست است 🎉";
+      feedback.className = "feedback good";
+    } else {
+      feedback.textContent = "اشکالی ندارد " + playerName + " جان! پاسخ درست را ببین.";
+      feedback.className = "feedback bad";
+    }
+    showExplanation(q.explanation);
+    
+    if(log.isCorrect){
+      speak("آفرین " + playerName + "، پاسخ شما درست بود.");
+    } else {
+      speak("پاسخ درست این است: " + q.options[q.correct]);
+    }
+
+    if(idx < current){
+      nextBtn.textContent = "بعدی ▶️";
+      nextBtn.onclick = function(){ showQuestionAt(idx+1); };
+      nextBtn.classList.remove("hidden");
+    } else if(idx === current){
+      nextBtn.textContent = (current+1 < QUESTIONS.length) ? "سؤال بعدی ⏭" : "مشاهده‌ی نتیجه 🏁";
+      nextBtn.onclick = function(){
+        current++;
+        if(current < QUESTIONS.length){ showQuestionAt(current); }
+        else { showEnd(); }
+      };
+      nextBtn.classList.remove("hidden");
+    }
+  } else {
+    speak(q.q);
+  }
+
+  refreshTrain(idx);
+}
+
+function selectMC(idx, chosenIdx, btnEl){
+  var q = QUESTIONS[idx];
+  var isCorrect = (chosenIdx === q.correct);
+  var praise = randomPraise();
+  answeredLog[idx] = {chosenIdx: chosenIdx, chosenText: q.options[chosenIdx], isCorrect: isCorrect, praise: praise};
+  updateStreak(isCorrect);
+  if(isCorrect){
+    score++; results.push(q.cat);
+    launchStarBurst(btnEl); launchConfetti(14);
+    showPrizeCross();
+    speak("آفرین! پاسخ درست است. " + praise);
+  } else {
+    wrongAnswers.push({question:q.q, chosen:q.options[chosenIdx], correctAnswer:q.options[q.correct], explanation:q.explanation || ""});
+  }
+  showQuestionAt(idx);
+}
+
+// ================= جلوه‌ها =================
+function launchStarBurst(el){
+  var rect = el.getBoundingClientRect();
+  var emojis = ["🌟","✨","⭐","🎉"];
+  for(var i=0;i<8;i++){
+    var s = document.createElement("div");
+    s.className = "burst";
+    s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    var dx = (Math.random()-0.5) * 220;
+    var dy = -(60 + Math.random()*140);
+    s.style.setProperty("--dx", dx+"px");
+    s.style.setProperty("--dy", dy+"px");
+    s.style.setProperty("--rot", (Math.random()*360)+"deg");
+    s.style.left = (rect.left + rect.width/2) + "px";
+    s.style.top = (rect.top + rect.height/2) + "px";
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 950);
+  }
+}
+function launchConfetti(count){
+  var colors = ["#7c5cff","#12b3a8","#f59e0b","#ff6b6b","#8b5cf6","#ec4899"];
+  for(var i=0;i<count;i++){
+    var c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (1.6 + Math.random()*1.4) + "s";
+    c.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+    document.body.appendChild(c);
+    setTimeout(function(){ c.remove(); }, 3200);
+  }
+}
+
+// ================= صفحه‌ی پایان =================
+function showEnd(){
+  gameScreen.classList.add("hidden");
+  endScreen.classList.remove("hidden");
+
+  var total = QUESTIONS.length;
+  var isPerfect = score === total;
+
+  var breakdown = document.getElementById("breakdown");
+  var counts = {int:0, math:0, science:0, fa:0, religion:0};
+  results.forEach(function(r){ if(counts[r] !== undefined) counts[r]++; });
+  var totals = {int:0, math:0, science:0, fa:0, religion:0};
+  QUESTIONS.forEach(function(q){ if(totals[q.cat] !== undefined) totals[q.cat]++; });
+
+  breakdown.innerHTML =
+    "<div><b>" + toFa(counts.int) + "/" + toFa(totals.int) + "</b>🧠 هوش</div>" +
+    "<div><b>" + toFa(counts.math) + "/" + toFa(totals.math) + "</b>🔢 ریاضی</div>" +
+    "<div><b>" + toFa(counts.science) + "/" + toFa(totals.science) + "</b>🔬 علوم</div>" +
+    "<div><b>" + toFa(counts.fa) + "/" + toFa(totals.fa) + "</b>📖 فارسی</div>" +
+    "<div><b>" + toFa(counts.religion) + "/" + toFa(totals.religion) + "</b>🕌 " + RELIGION_LABEL + "</div>";
+
+  var scoreText = document.getElementById("scoreText");
+  var scoreSub = document.getElementById("scoreSub");
+  var scoreEmoji = document.getElementById("scoreEmoji");
+  var specialPrize = document.getElementById("specialPrize");
+  var title = playerGender === "female" ? "خانم" : "آقا";
+
+  scoreText.textContent = playerName + " " + title + " عزیز، امتیاز شما: " + toFa(score) + " از " + toFa(total);
+
+  if(isPerfect){
+    specialPrize.classList.remove("hidden");
+    scoreEmoji.textContent = "🏆";
+    scoreSub.textContent = playerName + " جان، تو یک قهرمان مسیر علم هستی! همه‌ی سؤال‌ها را کامل پاسخ دادی.";
+    launchConfetti(80);
+    setTimeout(function(){ launchConfetti(60); }, 400);
+    setTimeout(function(){ launchConfetti(60); }, 900);
+    speak("تبریک! تو همه سؤال‌ها را درست پاسخ دادی و یک قهرمان مسیر علم هستی!");
+  } else {
+    specialPrize.classList.add("hidden");
+    if(score >= total*0.7){
+      scoreEmoji.textContent = "🎉";
+      scoreSub.textContent = playerName + " عزیز، عالی بود! با کمی تمرین بیشتر می‌توانی جایزه‌ی ویژه را هم بگیری.";
+      speak("آفرین " + playerName + "، عملکرد عالی داشتید.");
+    } else if(score >= total*0.4){
+      scoreEmoji.textContent = "🙂";
+      scoreSub.textContent = playerName + " جان، خوب پیش رفتی! دوباره تلاش کن تا امتیاز بیشتری بگیری.";
+      speak("خوب بود " + playerName + "، با تمرین بیشتر می‌توانید بهتر شوید.");
+    } else {
+      scoreEmoji.textContent = "💪";
+      scoreSub.textContent = playerName + " عزیز، شروع خوبی بود! با تمرین بیشتر، دفعه‌ی بعد بهتر می‌شوی.";
+      speak("شروع خوبی بود، دفعه بعد حتماً بهتر می‌شوید.");
+    }
+    launchConfetti(20);
+  }
+
+  renderAnalysis(counts, totals, isPerfect);
+  renderWrongReview();
+  renderHeroIllustration();
+  if(sendStatus) sendStatus.textContent = "";
+}
+
+function renderHeroIllustration(){
+  var el = heroIllustration;
+  el.className = "hero-illustration " + (playerGender === "female" ? "female" : "male");
+  el.innerHTML = "";
+  var center = document.createElement("div");
+  center.className = "hero-center";
+  center.textContent = (playerGender === "female" ? "👧" : "👦") + "🎓";
+  el.appendChild(center);
+  var deco = (playerGender === "female")
+    ? ["🌸","🎀","⭐","🦋"]
+    : ["🚀","⭐","⚡","🏆"];
+  deco.forEach(function(d, i){
+    var s = document.createElement("span");
+    s.className = "hero-deco hero-deco-" + i;
+    s.textContent = d;
+    el.appendChild(s);
+  });
+}
+
+// ================= PDF کامل (همه سوالات) =================
+function exportPDF(){
+  var printArea = document.getElementById("printArea");
+  var total = QUESTIONS.length;
+  var pct = Math.round((score/total)*100);
+  var today = new Date().toLocaleDateString('fa-IR');
+  
+  var html = `
+    <div class="print-header">
+      <h1>📚 مسیر علم چگنی</h1>
+      <p style="font-size:18px;font-weight:700;">کارنامه کامل</p>
+      <hr>
+    </div>
+    <div class="print-summary">
+      <p><b>👤 نام:</b> ${playerName}</p>
+      <p><b>🎒 پایه:</b> ${selectedGrade}</p>
+      <p><b>🏆 امتیاز:</b> ${toFa(score)} از ${toFa(total)} (${pct}%)</p>
+      ${score === total ? '<p style="color:#15803d;font-weight:700;">✅ تبریک! شما تمام سوالات را درست پاسخ دادید! 🏆</p>' : ''}
+      <p><b>📅 تاریخ:</b> ${today}</p>
+    </div>
+    <hr>
+  `;
+
+  // نمایش تمام سوالات به صورت کامل
+  QUESTIONS.forEach(function(q, i){
+    var log = answeredLog[i];
+    var correctText = q.options[q.correct];
+    var chosenText = log ? log.chosenText : "پاسخ داده نشد";
+    var isOk = log && log.isCorrect;
+    var catEmoji = {int:"🧠", math:"🔢", science:"🔬", fa:"📖", religion:"🕌"};
+    var statusText = isOk ? "✅ درست" : "❌ نادرست";
+    var statusClass = isOk ? "print-ok" : "print-bad";
+    
+    html += `
+      <div class="print-q">
+        <div class="pq-title">${toFa(i+1)}) ${catEmoji[q.cat] || "📌"} ${q.q}</div>
+        <div class="pq-line">📝 پاسخ شما: ${chosenText} -- <span class="${statusClass}">${statusText}</span></div>
+        ${!isOk ? `<div class="pq-line">✅ پاسخ درست: ${correctText}</div>` : ''}
+        ${q.explanation ? `<div class="print-exp">💡 توضیح: ${q.explanation}</div>` : ''}
+      </div>
+    `;
+  });
+
+  // تحلیل کلی
+  var catNames = {int:"هوش", math:"ریاضی", science:"علوم", fa:"فارسی", religion:RELIGION_LABEL};
+  var counts = {int:0, math:0, science:0, fa:0, religion:0};
+  var totals = {int:0, math:0, science:0, fa:0, religion:0};
+  results.forEach(function(r){ if(counts[r] !== undefined) counts[r]++; });
+  QUESTIONS.forEach(function(q){ if(totals[q.cat] !== undefined) totals[q.cat]++; });
+  
+  html += `<hr><div style="margin-top:16px;"><h3>📊 تحلیل عملکرد</h3>`;
+  var catKeys = ["int","math","science","fa","religion"];
+  catKeys.forEach(function(c){
+    if(totals[c] > 0){
+      var cp = Math.round((counts[c]/totals[c])*100);
+      html += `<p>📌 ${catNames[c]}: ${toFa(counts[c])}/${toFa(totals[c])} (${cp}%)</p>`;
+    }
+  });
+  html += `</div>`;
+
+  html += `
+    <hr>
+    <div style="text-align:center;font-size:12px;color:#6b7280;margin-top:16px;">
+      طراح: سیروس بهزادی چگنی -- سرگروه پایه چهارم شهرستان چگنی<br>
+      تاریخ: ${today}
+    </div>
+  `;
+
+  printArea.innerHTML = html;
+  setTimeout(function(){
+    window.print();
+  }, 100);
+}
+
+// ================= ارسال نظرات به طراح =================
+function sendFeedbackToDesigner(){
+  var status = document.getElementById("sendStatus");
+  var feedbackText = document.getElementById("feedbackText").value.trim();
+  
+  var message = "📝 نظرات و انتقادات درباره مسیر علم چگنی\n";
+  message += "────────────────────\n";
+  message += "👤 نام: " + playerName + "\n";
+  message += "🎒 پایه: " + selectedGrade + "\n";
+  message += "🏆 امتیاز: " + toFa(score) + " از " + toFa(QUESTIONS.length) + "\n";
+  message += "────────────────────\n";
+  message += "📝 نظر شما:\n" + (feedbackText || "نظری وارد نشده است.");
+  message += "\n────────────────────\n";
+  message += "🙏 با تشکر از شما، سیروس بهزادی چگنی";
+
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(message).then(function(){
+      status.textContent = "✅ متن نظرات کپی شد.";
+    }).catch(function(){});
+  }
+  
+  var shadLinks = [
+    "https://shad.ir/" + DESIGNER_ID,
+    "shad://" + DESIGNER_ID,
+    "intent://" + DESIGNER_ID + "#Intent;package=ir.shad.app;scheme=https;end"
+  ];
+  
+  var link = document.createElement("a");
+  link.href = shadLinks[0];
+  link.target = "_blank";
+  link.click();
+  
+  status.textContent = "✅ در حال باز کردن شاد... نظرات شما در کلیپ‌بورد کپی شد. آیدی طراح: " + DESIGNER_ID;
+}
+
+function renderWrongReview(){
+  var reviewBox = document.getElementById("reviewBox");
+  if(wrongAnswers.length === 0){
+    reviewBox.classList.add("hidden");
+    reviewBox.innerHTML = "";
+    return;
+  }
+  reviewBox.classList.remove("hidden");
+  var cards = "";
+  for(var i=0;i<wrongAnswers.length;i++){
+    var w = wrongAnswers[i];
+    cards +=
+      '<div class="review-card">' +
+        '<div class="rq">❓ ' + w.question + '</div>' +
+        '<div class="ra wrong-line">پاسخ تو: ' + w.chosen + ' ❌</div>' +
+        '<div class="ra correct-line">پاسخ درست: ' + w.correctAnswer + ' ✅</div>' +
+        (w.explanation ? '<div class="rexp">💡 ' + w.explanation + '</div>' : "") +
+      '</div>';
+  }
+  reviewBox.innerHTML = '<h3>📝 مرور سؤال‌هایی که پاسخ اشتباه دادی</h3>' + cards;
+}
+
+function categoryComment(cat, got, total){
+  if(total === 0) return "";
+  var pct = got/total;
+  var names = {int:"هوش", math:"ریاضی", science:"علوم", fa:"فارسی", religion:RELIGION_LABEL};
+  var name = names[cat] || cat;
+  if(pct === 1){ return "در بخش " + name + "، همه‌ی سؤال‌ها را کامل پاسخ دادی؛ عالی پیش رفته‌ای! 👏"; }
+  else if(pct >= 0.6){ return "در بخش " + name + "، عملکرد خوبی داشتی (" + toFa(got) + " از " + toFa(total) + ")؛ با کمی تمرین بیشتر می‌توانی کامل‌تر شوی."; }
+  else if(pct > 0){ return "در بخش " + name + "، " + toFa(got) + " از " + toFa(total) + " سؤال را پاسخ دادی؛ بهتر است روی این بخش بیشتر تمرین کنی."; }
+  else { return "در بخش " + name + "، هنوز جای تمرین بیشتری داری؛ نگران نباش، با تکرار بازی بهتر می‌شوی."; }
+}
+
+function renderAnalysis(counts, totals, isPerfect){
+  var analysisBox = document.getElementById("analysisBox");
+  var tipsBox = document.getElementById("tipsBox");
+
+  var cats = ["int","math","science","fa","religion"];
+  var comments = "";
+  cats.forEach(function(c){
+    if(totals[c] > 0){ comments += "<li>" + categoryComment(c, counts[c], totals[c]) + "</li>"; }
+  });
+
+  var title = playerGender === "female" ? "خانم" : "آقا";
+  var overall;
+  if(isPerfect){
+    overall = playerName + " " + title + " جان، تحلیل کلی: عملکرد تو در همه‌ی بخش‌ها بی‌نقص بود. این نشان می‌دهد هم در هوش، هم ریاضی، هم علوم، هم فارسی و هم " + RELIGION_LABEL + " پایه‌ی قوی داری.";
+  } else {
+    overall = playerName + " " + title + " جان، تحلیل کلی عملکرد تو در زیر آمده تا بدانی در کدام بخش‌ها قوی هستی و روی کدام بخش‌ها بیشتر تمرین کنی:";
+  }
+
+  analysisBox.innerHTML = "<h3>📊 تحلیل عملکرد شما</h3><p style=\"margin:0 0 8px;\">" + overall + "</p><ul>" + comments + "</ul>";
+
+  var tips = pickRandomTips(4);
+  var tipsHtml = "";
+  tips.forEach(function(t){ tipsHtml += "<li>" + t + "</li>"; });
+  tipsBox.innerHTML = "<h3>💡 پیشنهادهایی برای رشد بیشتر</h3><ul>" + tipsHtml + "</ul>";
+}
+
+// ================= راه‌اندازی اولیه =================
+buildSwatches("startSwatchRow");
+(function(){
+  var w = document.getElementById("themeWidget");
+  THEMES.forEach(function(t,i){
+    var s = document.createElement("div");
+    s.className = "swatch";
+    s.style.background = t.color;
+    s.onclick = function(){ manualThemeLock = true; manualThemeIdx = i; applyTheme(i); };
+    w.appendChild(s);
+  });
+  var autoBtn = document.createElement("div");
+  autoBtn.className = "swatch auto";
+  autoBtn.textContent = "🔄";
+  autoBtn.onclick = function(){ manualThemeLock = false; applyTheme(viewIndex || 0); };
+  w.appendChild(autoBtn);
+})();
+
+document.getElementById("playerNameInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter") startGame();
+});
+
+document.getElementById("voiceToggleBtn").textContent = "🔊";
+
+setTimeout(function(){
+  initVoice();
+}, 500);
+</script>
+</body>
+</html>
